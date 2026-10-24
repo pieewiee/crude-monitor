@@ -337,8 +337,10 @@ select.tool-input option{background:var(--bg3);color:var(--ink)}
   .section-header{font-size:.5rem;flex-wrap:wrap;gap:.3rem}
   .foot{padding:.8rem .7rem;flex-direction:column;gap:.3rem}
   .grid-2{overflow-x:hidden}
-  .heatmap td{min-width:28px;padding:2px 3px;font-size:.45rem}
-  .heatmap th{padding:2px 3px;font-size:.45rem}
+  .heatmap{width:100%;table-layout:fixed}
+  .heatmap td{min-width:0;padding:2px 1px;font-size:.42rem;letter-spacing:-.02em}
+  .heatmap th{padding:2px 1px;font-size:.42rem}
+  .heatmap th:first-child,.heatmap td:first-child{width:2.6em}
   .chart-wrap{overflow-x:hidden}
   .petro-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
   .petro-icon{font-size:1.2rem}
@@ -785,7 +787,7 @@ crudes.forEach(function(cr,i){
 });
 
 /* BARREL CHART */
-new Chart(document.getElementById('barrelChart'),{type:'bar',data:{labels:['Gasoline & Naphtha','Diesel & Heating Oil','Kerosene (Jet)','Liquefied Gas (LPG)','Heavy Oil & Residue','Other'],datasets:[{data:[46,27,10,6,7,4],backgroundColor:[ACC2,'#a07840','#5a9ab5',GRN,'#7a5a3a',INK3],borderWidth:0,barThickness:20,borderRadius:1}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:BG4,borderColor:'#363632',borderWidth:1,titleColor:INK,bodyColor:INK2,titleFont:{family:'JetBrains Mono',size:11},bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:function(c){return ' '+c.raw+'% of one barrel'}}}},scales:{x:{max:50,grid:{color:'#1e1e1c'},ticks:{color:INK3,font:{family:'JetBrains Mono',size:10},callback:function(v){return v+'%'}},border:{color:RULE}},y:{grid:{display:false},ticks:{color:INK2,font:{family:'Instrument Sans',size:12,weight:500}},border:{color:RULE}}}}});
+new Chart(document.getElementById('barrelChart'),{type:'bar',data:{labels:(window.innerWidth<600?[['Gasoline &','Naphtha'],['Diesel &','Heating Oil'],['Kerosene','(Jet)'],['Liquefied','Gas (LPG)'],['Heavy Oil &','Residue'],'Other']:['Gasoline & Naphtha','Diesel & Heating Oil','Kerosene (Jet)','Liquefied Gas (LPG)','Heavy Oil & Residue','Other']),datasets:[{data:[46,27,10,6,7,4],backgroundColor:[ACC2,'#a07840','#5a9ab5',GRN,'#7a5a3a',INK3],borderWidth:0,barThickness:20,borderRadius:1}]},options:{layout:{padding:{left:6}},indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:BG4,borderColor:'#363632',borderWidth:1,titleColor:INK,bodyColor:INK2,titleFont:{family:'JetBrains Mono',size:11},bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:function(c){return ' '+c.raw+'% of one barrel'}}}},scales:{x:{max:50,grid:{color:'#1e1e1c'},ticks:{color:INK3,font:{family:'JetBrains Mono',size:10},callback:function(v){return v+'%'}},border:{color:RULE}},y:{afterFit:function(sc){sc.width+=8},grid:{display:false},ticks:{color:INK2,font:{family:'Instrument Sans',size:12,weight:500}},border:{color:RULE}}}}});
 
 /* YIELD CHART */
 var yieldNames=['Brent','WTI','Maya','Arab Heavy','Bonny Light','Urals'];
@@ -798,7 +800,7 @@ function switchYield(idx){
   var vals=[cr.y.b,cr.y.k,cr.y.d,cr.y.sw,cr.y.l,cr.y.x];
   var colors=[ACC2,'#5a9ab5','#a07840','#7a5a3a',GRN,INK3];
   if(yieldChart)yieldChart.destroy();
-  yieldChart=new Chart(document.getElementById('yieldChart'),{type:'doughnut',data:{labels:labels,datasets:[{data:vals,backgroundColor:colors,borderWidth:1,borderColor:'#141413'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'52%',plugins:{legend:{position:'right',labels:{color:INK3,font:{family:'JetBrains Mono',size:10},boxWidth:8,padding:6}},tooltip:{backgroundColor:BG4,borderColor:'#363632',borderWidth:1,titleColor:INK,bodyColor:INK2,titleFont:{family:'JetBrains Mono',size:11},bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:function(c){return ' '+c.label+': '+c.raw+'%'}}}}}});
+  yieldChart=new Chart(document.getElementById('yieldChart'),{type:'doughnut',data:{labels:labels,datasets:[{data:vals,backgroundColor:colors,borderWidth:1,borderColor:'#141413'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'52%',plugins:{legend:{position:window.innerWidth<600?'bottom':'right',labels:{color:INK3,font:{family:'JetBrains Mono',size:10},boxWidth:8,padding:6}},tooltip:{backgroundColor:BG4,borderColor:'#363632',borderWidth:1,titleColor:INK,bodyColor:INK2,titleFont:{family:'JetBrains Mono',size:11},bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:function(c){return ' '+c.label+': '+c.raw+'%'}}}}}});
 }
 switchYield(0);
 
@@ -868,7 +870,7 @@ function buildAnnotations(filtered){
   var anns={};
   incidents.forEach(function(inc,i){
     if(inc.date>=minDate&&inc.date<=maxDate){
-      anns['line'+i]={type:'line',xMin:inc.date,xMax:inc.date,borderColor:inc.color,borderWidth:1,borderDash:[3,3],label:{display:true,content:inc.label,position:'start',backgroundColor:'rgba(12,12,11,.85)',color:INK2,font:{family:'JetBrains Mono',size:9,weight:400},padding:{top:2,bottom:2,left:4,right:4}}};
+      anns['line'+i]={type:'line',xMin:inc.date,xMax:inc.date,borderColor:inc.color,borderWidth:1,borderDash:[3,3],label:{display:window.innerWidth>=700,content:inc.label,position:'start',backgroundColor:'rgba(12,12,11,.85)',color:INK2,font:{family:'JetBrains Mono',size:9,weight:400},padding:{top:2,bottom:2,left:4,right:4}}};
     }
   });
   return anns;
@@ -915,7 +917,7 @@ function renderHistoryChart(){
       },
       scales:{
         x:{type:'time',time:{unit:historyRange==='1Y'?'month':historyRange==='5Y'?'quarter':'year',tooltipFormat:'MMM d, yyyy'},grid:{color:'#1e1e1c'},ticks:{color:INK3,font:{family:'JetBrains Mono',size:10},maxTicksLimit:12},border:{color:RULE}},
-        y:{title:{display:true,text:'$/barrel',color:INK3,font:{family:'JetBrains Mono',size:10}},grid:{color:'#1e1e1c'},ticks:{color:INK3,font:{family:'JetBrains Mono',size:10},callback:function(v){return '$'+v}},border:{color:RULE}}
+        y:{title:{display:window.innerWidth>=700,text:'$/barrel',color:INK3,font:{family:'JetBrains Mono',size:10}},grid:{color:'#1e1e1c'},ticks:{color:INK3,font:{family:'JetBrains Mono',size:10},callback:function(v){return '$'+v}},border:{color:RULE}}
       }
     }
   });
@@ -1702,5 +1704,10 @@ fetchEIA(EIA_BASE_PET+'pri/spt/data/','RNGWHHD').then(function(rows){
   update();
 })();
 </script>
+<script>/* Chart.js misst Beschriftungen beim ersten Zeichnen – sind die Webschriften da noch nicht geladen, werden sie
+   zu schmal vermessen und am Rand abgeschnitten. Deshalb die genutzten Schnitte gezielt laden und danach neu vermessen. */
+(function(){if(!document.fonts||!document.fonts.load)return;var f=['500 12px "Instrument Sans"','500 11px "Instrument Sans"','10px "JetBrains Mono"','11px "JetBrains Mono"'];
+Promise.all(f.map(function(x){return document.fonts.load(x).catch(function(){})})).then(function(){return document.fonts.ready}).then(function(){
+if(window.Chart&&Chart.instances){Object.values(Chart.instances).forEach(function(c){c.update('none')})}})})();</script>
 </body>
 </html>
