@@ -8,13 +8,19 @@ Interactive crude oil & refinery dashboard — brutalist editorial design, live 
 ![Docker](https://img.shields.io/badge/docker-nginx%201.27--alpine-blue)
 ![CI](https://img.shields.io/badge/CI-GitHub%20Actions-green)
 
+## Layout (v2, Dec 2026)
+
+Seven chapters with a sticky chapter nav: **01 Markets** (live KPIs for Brent, WTI, spread and US stocks with 52-week range) ·
+**02 Analytics** · **03 Refining** · **04 World** · **05 Everyday** · **06 Austria** (E-Control live prices) · **07 Tools**.
+A status pill in the header shows whether the data is live, cached or unavailable (with a retry button).
+
 ## Features
 
 ### Live Data (US EIA API)
 - **Historical Benchmark Prices** — Brent & WTI weekly spot prices since 1987 with 10w/40w moving averages
 - **Brent–WTI Spread** — price differential chart
 - **US Crude Oil Inventories** — weekly commercial stocks
-- **Henry Hub Natural Gas** — live spot price in ticker
+- **Henry Hub Natural Gas** — latest daily spot price in the ticker (EIA natural-gas route, 2 rows only)
 - **Geopolitical Incident Markers** — Gulf War, 9/11, Financial Crisis, COVID, Russia-Ukraine, Iran 2026, and more annotated on the price timeline
 
 ### Analytics

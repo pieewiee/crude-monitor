@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CRUDE — Oil &amp; Refinery Monitor</title>
 <meta name="description" content="Interactive crude oil dashboard — global oil fields, refinery distillation, benchmark grades, trade flows and molecular composition.">
-<meta name="theme-color" content="#0c0c0b">
+<meta name="theme-color" content="#0b0b0a">
 <meta property="og:title" content="CRUDE — Oil & Refinery Monitor">
 <meta property="og:description" content="Interactive crude oil dashboard with global production data, refinery processes and trade flows.">
 <meta property="og:type" content="website">
@@ -13,597 +13,642 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* ============ CRUDE · Monitor — design system (v2, Dec 2026) ============ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0c0c0b;--bg2:#141413;--bg3:#1c1c1a;--bg4:#242422;
-  --ink:#e8e5dd;--ink2:#b0ada4;--ink3:#7a776f;--ink4:#4a4843;
-  --accent:#d4723c;--accent2:#e8944e;--accent-dim:rgba(212,114,60,.12);
-  --green:#4a9e6a;--green-dim:rgba(74,158,106,.12);
-  --red:#c4463a;--red-dim:rgba(196,70,58,.12);
-  --blue:#4a8cc4;--blue-dim:rgba(74,140,196,.12);
-  --rule:#2a2a27;--rule2:#363632;
-  --mono:'JetBrains Mono',monospace;--sans:'Instrument Sans',sans-serif;--serif:'DM Serif Display',serif;
-  --radius:3px;
+  --bg:#0b0b0a;--bg2:#121211;--bg3:#1a1a18;--bg4:#232321;
+  --panel:#111110;--panel-hi:#161614;
+  --ink:#ece9e1;--ink2:#b8b5ac;--ink3:#8a877e;--ink4:#5c5a54;
+  --accent:#e07b3f;--accent2:#f0a062;--accent-dim:rgba(224,123,63,.13);
+  --green:#56b07a;--green-dim:rgba(86,176,122,.13);
+  --red:#d65a4c;--red-dim:rgba(214,90,76,.13);
+  --blue:#5b9bd5;--blue-dim:rgba(91,155,213,.13);
+  --rule:#252523;--rule2:#33332f;
+  --mono:'JetBrains Mono',ui-monospace,monospace;--sans:'Instrument Sans',system-ui,sans-serif;--serif:'DM Serif Display',Georgia,serif;
+  --radius:10px;--radius-sm:6px;
+  --page:clamp(1rem,3.5vw,2.5rem);--maxw:1320px;--gap:clamp(.75rem,1.6vw,1.25rem);
+  --nav-h:48px;
 }
-html{font-size:18px;-webkit-font-smoothing:antialiased}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;overflow-x:hidden;max-width:100vw}
-html{overflow-x:hidden}
+html{font-size:17px;-webkit-font-smoothing:antialiased;scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;overflow-x:hidden}
 ::selection{background:var(--accent);color:var(--bg)}
-::-webkit-scrollbar{width:6px;height:6px}
-::-webkit-scrollbar-track{background:var(--bg2)}
-::-webkit-scrollbar-thumb{background:var(--ink4);border-radius:3px}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:4px}
+a{color:var(--accent2)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px;border-radius:4px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--page)}
+.mono{font-family:var(--mono)}
+.muted{color:var(--ink3)}
+.up{color:var(--green)}.dn{color:var(--red)}
 
-.masthead{border-bottom:1px solid var(--rule);padding:1.2rem 2rem .9rem;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:.5rem}
-.masthead h1{font-family:var(--serif);font-size:clamp(1.8rem,4.5vw,2.8rem);letter-spacing:-.03em;line-height:1;color:var(--ink)}
-.masthead h1 span{font-style:italic;color:var(--accent)}
-.masthead-meta{font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;color:var(--ink3);text-align:right;line-height:1.8}
-.live-dot{display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;margin-right:5px;animation:pulse 2s ease infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+/* ---------- masthead ---------- */
+.masthead{border-bottom:1px solid var(--rule);background:radial-gradient(120% 140% at 0% 0%,rgba(224,123,63,.10),transparent 55%),var(--bg)}
+.masthead .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;padding-top:1.6rem;padding-bottom:1.2rem}
+.brand{display:flex;flex-direction:column;gap:.35rem}
+.brand h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.025em;line-height:1}
+.brand h1 em{font-style:italic;color:var(--accent)}
+.brand p{color:var(--ink3);font-size:.85rem;max-width:44ch}
+.status{display:flex;flex-direction:column;align-items:flex-end;gap:.35rem;font-family:var(--mono);font-size:.68rem;color:var(--ink3);letter-spacing:.04em;text-align:right}
+.pill{display:inline-flex;align-items:center;gap:.45rem;padding:.3rem .7rem;border:1px solid var(--rule2);border-radius:99px;background:var(--bg2);color:var(--ink2)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--ink4)}
+.pill[data-state=live] .dot{background:var(--green);box-shadow:0 0 0 0 rgba(86,176,122,.6);animation:ping 2.4s ease-out infinite}
+.pill[data-state=cached] .dot{background:var(--accent2)}
+.pill[data-state=error] .dot{background:var(--red)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(86,176,122,.55)}80%,100%{box-shadow:0 0 0 7px rgba(86,176,122,0)}}
 
-.ticker{border-bottom:1px solid var(--rule);padding:.5rem 2rem;display:flex;gap:1.8rem;overflow-x:auto;font-family:var(--mono);font-size:.7rem;scrollbar-width:none;background:var(--bg2)}
-.ticker::-webkit-scrollbar{display:none}
-.tick{white-space:nowrap;display:flex;align-items:center;gap:.35rem}
-.tick-label{color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;font-size:.6rem}
+/* ---------- chapter nav ---------- */
+.chapnav{position:sticky;top:0;z-index:50;background:rgba(11,11,10,.86);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--rule)}
+.chapnav .wrap{display:flex;align-items:center;gap:.25rem;height:var(--nav-h);overflow-x:auto;scrollbar-width:none}
+.chapnav .wrap::-webkit-scrollbar{display:none}
+.chapnav a{flex:none;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);text-decoration:none;padding:.45rem .75rem;border-radius:99px;transition:color .15s,background .15s}
+.chapnav a span{color:var(--ink4);margin-right:.35rem}
+.chapnav a:hover{color:var(--ink);background:var(--bg3)}
+.chapnav a.active{color:var(--accent2);background:var(--accent-dim)}
+.chapnav a.active span{color:var(--accent)}
+
+/* ---------- ticker ---------- */
+.ticker{border-bottom:1px solid var(--rule);background:var(--bg2)}
+.ticker .wrap{display:flex;gap:1.75rem;overflow-x:auto;scrollbar-width:none;padding-top:.55rem;padding-bottom:.55rem;font-family:var(--mono);font-size:.72rem}
+.ticker .wrap::-webkit-scrollbar{display:none}
+.tick{white-space:nowrap;display:flex;align-items:center;gap:.4rem}
+.tick-label{color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;font-size:.62rem}
 .tick-val{font-weight:600;color:var(--ink)}
-.tick-chg{font-size:.6rem;padding:1px 5px;font-weight:600;border-radius:2px}
+.tick-chg{font-size:.62rem;padding:1px 6px;font-weight:600;border-radius:4px}
 .tick-up{color:var(--green);background:var(--green-dim)}
 .tick-dn{color:var(--red);background:var(--red-dim)}
+.tick-spark{display:inline-block;vertical-align:middle}
+.tick-note{color:var(--ink4);font-size:.62rem;margin-left:auto;padding-left:1rem;white-space:nowrap}
 
-.section{border-bottom:1px solid var(--rule);padding:1.6rem 2rem}
-.section-header{font-family:var(--mono);font-size:.55rem;text-transform:uppercase;letter-spacing:.14em;color:var(--ink3);margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center}
-.section-sub{font-size:.8rem;color:var(--ink3);margin-bottom:1.2rem}
+/* ---------- chapters ---------- */
+.chapter{padding:clamp(2rem,5vw,3.5rem) 0 0}
+.chapter:last-of-type{padding-bottom:clamp(2rem,5vw,3.5rem)}
+.chap-head{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;align-items:baseline;margin-bottom:1.25rem}
+.chap-no{font-family:var(--mono);font-size:.75rem;color:var(--accent);letter-spacing:.08em;grid-row:span 2;padding-top:.5rem}
+.chap-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-.015em;line-height:1.1}
+.chap-head p{color:var(--ink3);font-size:.92rem;max-width:70ch}
 
-.grid-2{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
-@media(max-width:900px){.grid-2{grid-template-columns:1fr}}
-.gcell{border-right:1px solid var(--rule);padding:1.6rem 2rem}
-.gcell:last-child{border-right:none}
+/* ---------- grid & panels ---------- */
+.grid{display:grid;gap:var(--gap);margin-bottom:var(--gap)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-7-5{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+@media(max-width:1000px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g-7-5{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.g4 .panel{padding:.85rem}.g4 .kpi-val{font-size:1.45rem}.g4 .kpi-val small{display:none}.g4 .kpi-chg{font-size:.62rem}.g4 .kpi-label{font-size:.58rem;letter-spacing:.06em}.g4 .range-legend,.g4 .kpi-sub{font-size:.62rem}.g4 .kpi-top{flex-direction:column;align-items:flex-start;gap:.2rem}}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(1rem,2vw,1.4rem);min-width:0;position:relative}
+.panel.flush{padding:0;overflow:hidden}
+.panel.center{text-align:center}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem 1rem;flex-wrap:wrap;margin-bottom:1rem}
+.panel-head h3{font-size:1rem;font-weight:600;letter-spacing:-.005em;color:var(--ink)}
+.panel.center .panel-head{justify-content:center}
+.panel-meta{font-family:var(--mono);font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3)}
+.panel-meta.accent{color:var(--accent2)}
+.section-sub{font-size:.85rem;color:var(--ink3);margin:-.6rem 0 1rem}
+.chart-wrap{position:relative;width:100%}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
 
-#map-container{position:relative;width:100%;background:var(--bg2);border-radius:var(--radius);overflow:hidden}
+/* states */
+.state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;min-height:220px;text-align:center;color:var(--ink3);font-family:var(--mono);font-size:.75rem}
+.state.small{min-height:90px}
+.state .err{color:var(--red)}
+.skeleton{background:linear-gradient(90deg,var(--bg3) 0,var(--bg4) 40%,var(--bg3) 80%);background-size:300% 100%;animation:shimmer 1.6s linear infinite;border-radius:6px}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+.btn{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;padding:.5rem 1rem;background:var(--accent-dim);color:var(--accent2);border:1px solid rgba(224,123,63,.5);border-radius:99px;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--accent);color:var(--bg)}
+
+/* ---------- hero KPIs ---------- */
+.kpi{display:flex;flex-direction:column;gap:.5rem}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.kpi-label{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);display:flex;align-items:center;gap:.45rem}
+.kpi-label i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.kpi-val{font-family:var(--mono);font-size:clamp(1.9rem,3.6vw,2.6rem);font-weight:700;letter-spacing:-.04em;line-height:1}
+.kpi-val small{font-size:.42em;font-weight:500;color:var(--ink3);letter-spacing:0;margin-left:.25rem}
+.kpi-chg{font-family:var(--mono);font-size:.75rem;font-weight:600}
+.kpi-sub{font-size:.75rem;color:var(--ink3)}
+.kpi-spark{height:42px;width:100%}
+.range{margin-top:.2rem}
+.range-bar{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--red-dim),var(--bg4),var(--green-dim));border:1px solid var(--rule2)}
+.range-mark{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid var(--bg);transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--rule2)}
+.range-legend{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.6rem;color:var(--ink4);margin-top:.3rem}
+.kpi .skeleton{height:2.4rem;width:70%}
+
+/* ---------- stats (world at a glance) ---------- */
+.stats-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-bottom:var(--gap)}
+@media(max-width:900px){.stats-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat-card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);padding:1rem 1.2rem}
+.stat-label{font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-bottom:.35rem}
+.stat-val{font-family:var(--mono);font-size:1.55rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.stat-sub{font-size:.75rem;color:var(--ink3);margin-top:.2rem}
+
+/* ---------- tabs ---------- */
+.tabs{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;background:var(--bg2);border:1px solid var(--rule);border-radius:99px;margin-bottom:1rem}
+.tab{font-family:var(--mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.06em;padding:.4rem .85rem;cursor:pointer;background:transparent;border:0;border-radius:99px;color:var(--ink3);transition:color .15s,background .15s}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--bg);background:var(--accent)}
+
+/* ---------- map ---------- */
+#map-container{position:relative;width:100%;background:var(--bg2);overflow:hidden}
 #map-container svg{display:block}
-.map-tooltip{position:absolute;pointer-events:none;background:var(--bg4);border:1px solid var(--rule2);padding:.5rem .75rem;font-size:.75rem;border-radius:var(--radius);color:var(--ink);z-index:10;display:none;max-width:240px;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+.map-tooltip{position:absolute;pointer-events:none;background:var(--bg4);border:1px solid var(--rule2);padding:.55rem .8rem;font-size:.78rem;border-radius:var(--radius-sm);color:var(--ink);z-index:10;display:none;max-width:240px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .map-tooltip .tt-name{font-weight:600;margin-bottom:2px}
-.map-tooltip .tt-detail{color:var(--ink2);font-size:.7rem;line-height:1.5}
-.map-legend{position:absolute;bottom:12px;left:12px;font-family:var(--mono);font-size:.6rem;color:var(--ink3);display:flex;flex-direction:column;gap:4px}
-.map-legend-item{display:flex;align-items:center;gap:5px}
-.map-legend-dot{width:7px;height:7px;border-radius:50%}
+.map-tooltip .tt-detail{color:var(--ink2);font-size:.72rem;line-height:1.5}
+.map-legend{position:absolute;bottom:12px;left:12px;font-family:var(--mono);font-size:.62rem;color:var(--ink3);display:flex;flex-direction:column;gap:4px;background:rgba(11,11,10,.7);padding:.5rem .6rem;border-radius:var(--radius-sm)}
+.map-legend-item{display:flex;align-items:center;gap:6px}
+.map-legend-dot{width:8px;height:8px;border-radius:50%}
+.map-head{padding:clamp(1rem,2vw,1.4rem) clamp(1rem,2vw,1.4rem) 0}
 
-.stats-row{display:flex;gap:0;border-bottom:1px solid var(--rule)}
-.stat-card{flex:1;padding:1.2rem 1.6rem;border-right:1px solid var(--rule)}
-.stat-card:last-child{border-right:none}
-.stat-label{font-family:var(--mono);font-size:.55rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink3);margin-bottom:.3rem}
-.stat-val{font-family:var(--mono);font-size:1.6rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}
-.stat-sub{font-size:.7rem;color:var(--ink3);margin-top:.15rem}
-@media(max-width:700px){
-  .stats-row{flex-wrap:wrap}
-  .stat-card{min-width:50%;border-bottom:1px solid var(--rule)}
-  .stat-card:nth-child(odd):last-child{min-width:100%}
-  .stat-val{font-size:1.2rem}
-}
-
-.dtable{width:100%;border-collapse:collapse;font-size:.8rem}
-.dtable th{font-family:var(--mono);font-size:.55rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);text-align:left;padding:.5rem 0;border-bottom:1px solid var(--rule2);font-weight:500}
-.dtable th.r{text-align:right}
-.dtable td{padding:.6rem 0;border-bottom:1px solid var(--rule);vertical-align:middle;color:var(--ink2)}
-.dtable td.r{text-align:right}
+/* ---------- tables & detail ---------- */
+.dtable{width:100%;border-collapse:collapse;font-size:.85rem}
+.dtable th{font-family:var(--mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);text-align:left;padding:.5rem .3rem;border-bottom:1px solid var(--rule2);font-weight:500}
+.dtable th.r,.dtable td.r{text-align:right}
+.dtable td{padding:.6rem .3rem;border-bottom:1px solid var(--rule);vertical-align:middle;color:var(--ink2)}
 .dtable tr{cursor:pointer;transition:background .1s}
-.dtable tr:hover td{color:var(--ink);background:var(--bg3)}
+.dtable tbody tr:hover td{color:var(--ink);background:var(--bg3)}
 .dtable tr.active td{color:var(--ink);background:var(--accent-dim)}
 .dtable .name{font-weight:600;color:var(--ink)}
-.bar-sm{height:4px;background:var(--bg4);width:100%;min-width:60px;border-radius:1px}
-.bar-sm-fill{height:100%;border-radius:1px;transition:width .4s ease}
-
-.detail-panel{background:var(--bg3);border:1px solid var(--rule2);border-radius:var(--radius);padding:1.2rem 1.4rem;margin-top:1rem;display:none}
+.bar-sm{height:5px;background:var(--bg4);width:100%;min-width:60px;border-radius:3px;overflow:hidden}
+.bar-sm-fill{height:100%;border-radius:3px;transition:width .4s ease}
+.detail-panel{background:var(--bg3);border:1px solid var(--rule2);border-radius:var(--radius-sm);padding:1rem 1.2rem;margin-top:1rem;display:none}
 .detail-panel.open{display:block;animation:slideDown .2s ease}
-@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
-.dp-title{font-family:var(--serif);font-size:1.1rem;margin-bottom:.1rem}
-.dp-sub{font-family:var(--mono);font-size:.65rem;color:var(--ink3);margin-bottom:.8rem}
-.dp-row{display:flex;align-items:center;gap:.5rem;padding:.35rem 0;font-size:.78rem}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.dp-title{font-family:var(--serif);font-size:1.2rem;margin-bottom:.1rem}
+.dp-sub{font-family:var(--mono);font-size:.66rem;color:var(--ink3);margin-bottom:.8rem}
+.dp-row{display:flex;align-items:center;gap:.6rem;padding:.35rem 0;font-size:.8rem}
 .dp-row-label{flex:1;color:var(--ink2)}
-.dp-row-bar{width:100px}
-.dp-row-val{font-family:var(--mono);font-weight:600;min-width:36px;text-align:right}
+.dp-row-bar{width:110px}
+.dp-row-val{font-family:var(--mono);font-weight:600;min-width:38px;text-align:right}
 
-.chart-wrap{position:relative;width:100%;margin-top:.5rem}
-
-.tabs{display:flex;gap:0;margin-bottom:1rem}
-.tab{font-family:var(--mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;padding:.45rem .9rem;cursor:pointer;background:transparent;border:1px solid var(--rule);border-right:none;color:var(--ink3);transition:all .12s}
-.tab:last-child{border-right:1px solid var(--rule)}
-.tab:first-child{border-radius:var(--radius) 0 0 var(--radius)}
-.tab:last-child{border-radius:0 var(--radius) var(--radius) 0}
-.tab:hover{color:var(--ink);background:var(--bg3)}
-.tab.active{color:var(--accent);background:var(--accent-dim);border-color:var(--accent)}
-
-.flow-row{display:flex;align-items:center;gap:.5rem;padding:.45rem 0;border-bottom:1px solid var(--rule);font-size:.78rem;cursor:pointer;transition:background .1s}
-.flow-row:hover{background:var(--bg3);margin:0 -2rem;padding-left:2rem;padding-right:2rem;overflow-x:hidden}
+/* ---------- flows, cracking ---------- */
+.flow-row{display:grid;grid-template-columns:minmax(70px,auto) auto minmax(60px,auto) 1fr auto;align-items:center;gap:.6rem;padding:.55rem 0;border-bottom:1px solid var(--rule);font-size:.85rem}
 .flow-row:last-child{border-bottom:none}
-.flow-from{font-weight:600;min-width:90px;color:var(--ink)}
+.flow-from{font-weight:600;color:var(--ink)}
 .flow-arr{color:var(--accent);font-family:var(--mono)}
-.flow-to{min-width:70px;color:var(--ink2)}
-.flow-bar{flex:1;height:3px;background:var(--bg4);border-radius:1px;max-width:120px}
-.flow-bar-fill{height:100%;background:var(--accent);border-radius:1px;transition:width .4s}
-.flow-vol{font-family:var(--mono);font-weight:600;min-width:50px;text-align:right;color:var(--ink)}
-
-.crack-step{display:flex;gap:.8rem;padding:.65rem 0;border-bottom:1px solid var(--rule)}
+.flow-to{color:var(--ink2)}
+.flow-bar{height:5px;background:var(--bg4);border-radius:3px;overflow:hidden}
+.flow-bar-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .4s}
+.flow-vol{font-family:var(--mono);font-weight:600;min-width:44px;text-align:right;color:var(--ink)}
+.crack-step{display:flex;gap:.9rem;padding:.7rem 0;border-bottom:1px solid var(--rule)}
 .crack-step:last-child{border-bottom:none}
-.crack-nr{font-family:var(--mono);font-size:.65rem;font-weight:700;color:var(--accent);width:20px;height:20px;border:1px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
-.crack-title{font-weight:600;font-size:.82rem}
-.crack-desc{font-size:.72rem;color:var(--ink3);margin-top:2px;line-height:1.5}
-.mol-tag{display:inline-block;font-family:var(--mono);font-size:.6rem;font-weight:500;padding:1px 7px;border:1px solid;margin:4px 3px 0 0;border-radius:2px}
+.crack-nr{font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--accent);width:24px;height:24px;border:1px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.crack-title{font-weight:600;font-size:.88rem}
+.crack-desc{font-size:.8rem;color:var(--ink3);margin-top:2px;line-height:1.5}
+.mol-tag{display:inline-block;font-family:var(--mono);font-size:.62rem;font-weight:500;padding:1px 7px;border:1px solid;margin:5px 4px 0 0;border-radius:4px}
 .mol-heavy{border-color:var(--red);color:var(--red)}
 .mol-light{border-color:var(--green);color:var(--green)}
 .mol-cat{border-color:var(--accent);color:var(--accent)}
 
-.foot{padding:1rem 2rem;font-family:var(--mono);font-size:.55rem;color:var(--ink4);letter-spacing:.08em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+/* ---------- heatmap ---------- */
+#heatmap-wrap{max-height:380px;overflow:auto;border-radius:var(--radius-sm)}
+.heatmap{border-collapse:separate;border-spacing:2px;font-family:var(--mono);font-size:.6rem;width:100%}
+.heatmap th{padding:3px 4px;color:var(--ink3);font-weight:500;text-align:center;position:sticky;top:0;background:var(--panel);z-index:1}
+.heatmap th:first-child{text-align:left;left:0;z-index:2}
+.heatmap td{padding:4px 3px;text-align:center;min-width:34px;border-radius:3px}
+.heatmap td:first-child{font-weight:600;color:var(--ink2);text-align:left;background:var(--panel);position:sticky;left:0}
 
-/* SPARKLINES */
-.tick-spark{display:inline-block;vertical-align:middle;margin-left:4px}
-
-/* HEADER SHINE */
-.masthead{position:relative;overflow:hidden}
-.masthead::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(212,114,60,.04),transparent);animation:headerShine 8s ease-in-out infinite}
-@keyframes headerShine{0%,100%{left:-100%}50%{left:140%}}
-
-/* GLOW ON LIVE VALUES */
-.tick-val.live{text-shadow:0 0 8px rgba(212,114,60,.4)}
-.stat-val.live{text-shadow:0 0 12px rgba(212,114,60,.3)}
-
-/* SCROLL REVEAL */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
-
-/* STAT COUNT-UP FLASH */
-@keyframes countFlash{from{color:var(--accent2)}to{color:var(--ink)}}
-.stat-val.flash{animation:countFlash .8s ease}
-
-/* HEATMAP */
-.heatmap{border-collapse:collapse;font-family:var(--mono);font-size:.55rem}
-.heatmap th{padding:3px 6px;color:var(--ink3);font-weight:500;text-align:center;position:sticky;top:0;background:var(--bg)}
-.heatmap th:first-child{text-align:left;position:sticky;left:0;z-index:2;background:var(--bg)}
-.heatmap td{padding:3px 6px;text-align:center;min-width:38px;border:1px solid var(--bg)}
-.heatmap td:first-child{font-weight:600;color:var(--ink2);text-align:left;background:var(--bg);position:sticky;left:0;border:none}
-
-
-/* DEPTH GAUGE */
-.depth-gauge{margin:.5rem 0}
-.depth-row{display:flex;align-items:center;gap:.6rem;padding:.35rem 0;border-bottom:1px solid var(--rule)}
+/* ---------- fun facts ---------- */
+.depth-row{display:flex;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:1px solid var(--rule)}
 .depth-row:last-child{border-bottom:none}
 .depth-icon{font-size:1rem;width:24px;text-align:center;flex-shrink:0}
-.depth-bar-wrap{flex:1;height:6px;background:var(--bg4);border-radius:3px;overflow:hidden}
-.depth-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent2),#1a1208);transition:width 1s ease}
-.depth-label{font-family:var(--mono);font-size:.65rem;color:var(--ink);min-width:140px;font-weight:500}
-.depth-val{font-family:var(--mono);font-size:.6rem;color:var(--ink3);min-width:60px;text-align:right}
-
-/* SCALE COMPARISONS */
-.scale-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem}
-.scale-item{text-align:center}
-.scale-val{font-family:var(--mono);font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:700;color:var(--accent);line-height:1}
-.scale-unit{font-family:var(--mono);font-size:.65rem;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em;margin-top:.1rem}
-.scale-desc{font-size:.7rem;color:var(--ink3);margin-top:.3rem}
-
-/* OIL QUOTES */
-.oil-quote{text-align:center;padding:2rem 3rem;max-width:700px;margin:0 auto}
-.oil-quote blockquote{font-family:var(--serif);font-size:clamp(1.1rem,2.5vw,1.5rem);font-style:italic;color:var(--ink);line-height:1.5;margin:0}
-.oil-quote cite{display:block;font-family:var(--mono);font-size:.65rem;color:var(--ink3);margin-top:.8rem;font-style:normal;letter-spacing:.06em;text-transform:uppercase}
+.depth-bar-wrap{flex:1;height:7px;background:var(--bg4);border-radius:4px;overflow:hidden}
+.depth-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent2),#3a220e);transition:width 1s ease}
+.depth-label{font-family:var(--mono);font-size:.7rem;color:var(--ink);min-width:140px;font-weight:500}
+.depth-val{font-family:var(--mono);font-size:.66rem;color:var(--ink3);min-width:60px;text-align:right}
+.scale-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1.5rem}
+.scale-val{font-family:var(--mono);font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:700;color:var(--accent2);line-height:1}
+.scale-unit{font-family:var(--mono);font-size:.66rem;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em;margin-top:.2rem}
+.scale-desc{font-size:.75rem;color:var(--ink3);margin-top:.3rem}
+.oil-quote{text-align:center;padding:1rem 1.5rem;max-width:760px;margin:0 auto;min-height:7.5rem}
+.oil-quote blockquote{font-family:var(--serif);font-size:clamp(1.15rem,2.5vw,1.6rem);font-style:italic;color:var(--ink);line-height:1.45}
+.oil-quote cite{display:block;font-family:var(--mono);font-size:.66rem;color:var(--ink3);margin-top:.8rem;font-style:normal;letter-spacing:.06em;text-transform:uppercase}
 .quote-fade{animation:quoteFade 12s ease-in-out infinite}
-@keyframes quoteFade{0%,100%{opacity:0;transform:translateY(6px)}8%,92%{opacity:1;transform:translateY(0)}}
-
-/* TANKER COMPARISON */
-.tanker-wrap{position:relative;overflow-x:auto;padding-bottom:1rem;scrollbar-width:none}
-.tanker-wrap::-webkit-scrollbar{display:none}
+@keyframes quoteFade{0%,100%{opacity:0;transform:translateY(6px)}8%,92%{opacity:1;transform:none}}
+.tanker-wrap{overflow-x:auto;padding-bottom:.5rem}
 .tanker-row{display:flex;align-items:flex-end;gap:1.5rem;padding:1rem 0;min-width:fit-content}
 .tanker-item{text-align:center;flex-shrink:0}
-.tanker-hull{background:var(--bg4);border:1px solid var(--rule2);border-radius:2px 2px 8px 8px;margin:0 auto .4rem;position:relative;overflow:hidden}
-.tanker-hull::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40%;background:var(--red);opacity:.15}
-.tanker-name{font-family:var(--mono);font-size:.6rem;font-weight:600;color:var(--ink)}
-.tanker-spec{font-family:var(--mono);font-size:.5rem;color:var(--ink3);margin-top:.1rem}
-
-/* TOP PRODUCERS */
-.prod-row{display:flex;align-items:center;gap:.6rem;padding:.4rem 0;border-bottom:1px solid var(--rule)}
+.tanker-hull{background:var(--bg4);border:1px solid var(--rule2);border-radius:3px 3px 10px 10px;margin:0 auto .4rem;position:relative;overflow:hidden}
+.tanker-hull::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40%;background:var(--red);opacity:.18}
+.tanker-name{font-family:var(--mono);font-size:.64rem;font-weight:600;color:var(--ink)}
+.tanker-spec{font-family:var(--mono);font-size:.56rem;color:var(--ink3);margin-top:.1rem}
+.prod-row{display:flex;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:1px solid var(--rule)}
 .prod-row:last-child{border-bottom:none}
-.prod-rank{font-family:var(--mono);font-size:.6rem;color:var(--ink3);width:16px;text-align:right}
-.prod-flag{font-family:var(--mono);font-size:.5rem;font-weight:700;color:var(--ink3);background:var(--bg4);border:1px solid var(--rule2);border-radius:2px;padding:1px 4px;min-width:24px;text-align:center;letter-spacing:.04em}
-.prod-name{font-family:var(--mono);font-size:.7rem;font-weight:600;color:var(--ink);min-width:90px}
-.prod-bar{flex:1;height:6px;background:var(--bg4);border-radius:3px;overflow:hidden}
-.prod-bar-fill{height:100%;border-radius:3px;transition:width 1s ease}
-.prod-val{font-family:var(--mono);font-size:.65rem;font-weight:600;color:var(--ink);min-width:50px;text-align:right}
-
-
-/* INTERACTIVE TOOLS */
-.tool-input{font-family:var(--mono);font-size:.75rem;background:var(--bg3);border:1px solid var(--rule2);color:var(--ink);padding:.4rem .6rem;border-radius:var(--radius);width:100%;outline:none}
-.tool-input:focus{border-color:var(--accent)}
-select.tool-input{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6' fill='%237a776f'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .6rem center;padding-right:1.6rem;cursor:pointer}
-select.tool-input option{background:var(--bg3);color:var(--ink)}
-.tool-label{font-family:var(--mono);font-size:.6rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem}
-.tool-result{font-family:var(--mono);font-size:1.1rem;font-weight:700;color:var(--accent);margin-top:.5rem}
-.tool-sub{font-size:.7rem;color:var(--ink3);margin-top:.2rem}
-.tool-row{display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap;margin-bottom:.8rem}
-.tool-row>div{flex:1;min-width:120px}
-.tool-slider{-webkit-appearance:none;width:100%;height:4px;background:var(--bg4);border-radius:2px;outline:none;margin-top:.3rem}
-.tool-slider::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--accent);border-radius:50%;cursor:pointer;border:2px solid var(--bg)}
-.tool-slider::-moz-range-thumb{width:16px;height:16px;background:var(--accent);border-radius:50%;cursor:pointer;border:2px solid var(--bg)}
-.tool-btn{font-family:var(--mono);font-size:.65rem;text-transform:uppercase;letter-spacing:.06em;padding:.5rem 1.2rem;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent);border-radius:var(--radius);cursor:pointer;transition:all .15s}
-.tool-btn:hover{background:var(--accent);color:var(--bg)}
-.tool-btn.active{background:var(--accent);color:var(--bg)}
-.converter-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem;align-items:end}
-.converter-arrow{font-family:var(--mono);color:var(--accent);font-size:1rem;text-align:center;padding-bottom:.5rem}
-.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.8rem}
-.quiz-opt{font-family:var(--mono);font-size:.75rem;padding:.6rem;background:var(--bg3);border:1px solid var(--rule2);border-radius:var(--radius);cursor:pointer;text-align:center;transition:all .15s}
-.quiz-opt:hover{border-color:var(--ink3);background:var(--bg4)}
-.quiz-opt.correct{border-color:var(--green);background:var(--green-dim);color:var(--green)}
-.quiz-opt.wrong{border-color:var(--red);background:var(--red-dim);color:var(--red)}
-.quiz-score{font-family:var(--mono);font-size:.65rem;color:var(--ink3)}
-.quiz-date{font-family:var(--serif);font-size:1.3rem;color:var(--ink);margin:.5rem 0}
-.quiz-hint{font-size:.7rem;color:var(--ink3);margin-top:.3rem}
-.co2-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin-top:.8rem}
-.co2-item{text-align:center;padding:.6rem;background:var(--bg3);border:1px solid var(--rule);border-radius:var(--radius)}
-.co2-val{font-family:var(--mono);font-size:1rem;font-weight:700;color:var(--accent)}
-.co2-unit{font-family:var(--mono);font-size:.55rem;color:var(--ink2);text-transform:uppercase;margin-top:.1rem}
-.co2-desc{font-size:.6rem;color:var(--ink3);margin-top:.2rem}
-
-/* ODOMETER */
-.odo-wrap{display:inline-flex;gap:2px;overflow:hidden;vertical-align:bottom}
-.odo-digit{display:inline-block;width:clamp(.65em,.9em,1em);height:1.2em;overflow:hidden;position:relative;background:var(--bg3);border:1px solid var(--rule2);border-radius:2px;text-align:center}
-.odo-digit.comma{background:none;border:none;width:.3em}
-.odo-strip{position:absolute;left:0;right:0;transition:transform .4s cubic-bezier(.4,.0,.2,1)}
-.odo-strip span{display:block;height:1.2em;line-height:1.2em;font-family:var(--mono);font-weight:700}
-
-/* PETRO GRID — Oil is Everywhere */
-.petro-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1px;background:var(--rule)}
-.petro-item{background:var(--bg);padding:.9rem .8rem;text-align:center;transition:background .2s}
-.petro-item:hover{background:var(--bg3)}
-.petro-icon{font-size:1.6rem;margin-bottom:.3rem;filter:grayscale(.3)}
-.petro-name{font-family:var(--mono);font-size:.65rem;font-weight:600;color:var(--ink);letter-spacing:.02em}
-.petro-note{font-size:.6rem;color:var(--ink3);margin-top:.15rem;line-height:1.3}
-
-/* BARREL POWERS */
-.barrel-powers{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;margin-top:1.2rem;text-align:center}
-.bp-item .bp-val{font-family:var(--mono);font-size:clamp(1.4rem,3vw,2rem);font-weight:700;color:var(--accent);line-height:1}
-.bp-item .bp-unit{font-family:var(--mono);font-size:.6rem;color:var(--ink2);margin-top:.15rem;text-transform:uppercase;letter-spacing:.06em}
-.bp-item .bp-desc{font-size:.65rem;color:var(--ink3);margin-top:.3rem}
-
-/* CRUDE COLORS */
-.crude-colors{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
-.crude-colors::-webkit-scrollbar{display:none}
-.cc-swatch{flex:1;min-width:100px;text-align:center;padding:1rem .6rem .8rem;border-right:1px solid var(--rule);transition:transform .2s}
-.cc-swatch:last-child{border-right:none}
+.prod-rank{font-family:var(--mono);font-size:.62rem;color:var(--ink3);width:18px;text-align:right}
+.prod-flag{font-family:var(--mono);font-size:.56rem;font-weight:700;color:var(--ink3);background:var(--bg4);border:1px solid var(--rule2);border-radius:3px;padding:1px 4px;min-width:26px;text-align:center;letter-spacing:.04em}
+.prod-name{font-family:var(--mono);font-size:.74rem;font-weight:600;color:var(--ink);min-width:90px}
+.prod-bar{flex:1;height:7px;background:var(--bg4);border-radius:4px;overflow:hidden}
+.prod-bar-fill{height:100%;border-radius:4px;transition:width 1s ease}
+.prod-val{font-family:var(--mono);font-size:.7rem;font-weight:600;color:var(--ink);min-width:50px;text-align:right}
+.petro-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
+.petro-item{background:var(--bg2);border:1px solid var(--rule);border-radius:var(--radius-sm);padding:1rem .8rem;text-align:center;transition:background .2s,border-color .2s}
+.petro-item:hover{background:var(--bg3);border-color:var(--rule2)}
+.petro-icon{font-size:1.6rem;margin-bottom:.3rem}
+.petro-name{font-family:var(--mono);font-size:.68rem;font-weight:600;color:var(--ink)}
+.petro-note{font-size:.68rem;color:var(--ink3);margin-top:.15rem;line-height:1.35}
+.barrel-powers{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;text-align:center}
+.bp-item .bp-val{font-family:var(--mono);font-size:clamp(1.4rem,3vw,2rem);font-weight:700;color:var(--accent2);line-height:1}
+.bp-item .bp-unit{font-family:var(--mono);font-size:.62rem;color:var(--ink2);margin-top:.2rem;text-transform:uppercase;letter-spacing:.06em}
+.bp-item .bp-desc{font-size:.72rem;color:var(--ink3);margin-top:.3rem}
+.crude-colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.6rem}
+.cc-swatch{text-align:center;padding:1rem .5rem .8rem;background:var(--bg2);border:1px solid var(--rule);border-radius:var(--radius-sm);transition:transform .2s}
 .cc-swatch:hover{transform:translateY(-2px)}
-.cc-dot{width:48px;height:48px;border-radius:50%;margin:0 auto .6rem;border:2px solid var(--rule2);box-shadow:0 0 20px rgba(0,0,0,.4)}
-.cc-name{font-family:var(--mono);font-size:.65rem;font-weight:600;color:var(--ink)}
-.cc-api{font-family:var(--mono);font-size:.55rem;color:var(--ink3);margin-top:.15rem}
-.cc-origin{font-size:.6rem;color:var(--ink3);margin-top:.1rem}
-
-/* GAS BREAKDOWN */
-.gas-bar{display:flex;height:36px;border-radius:var(--radius);overflow:hidden;margin-bottom:1rem}
-.gas-bar-seg{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.6rem;font-weight:600;color:var(--bg);transition:flex .4s}
-.gas-legend{display:grid;gap:.5rem}
-.gas-leg-row{display:flex;align-items:center;gap:.6rem;font-size:.75rem}
-.gas-leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.cc-dot{width:46px;height:46px;border-radius:50%;margin:0 auto .6rem;border:2px solid var(--rule2);box-shadow:0 0 22px rgba(0,0,0,.45)}
+.cc-name{font-family:var(--mono);font-size:.68rem;font-weight:600;color:var(--ink)}
+.cc-api{font-family:var(--mono);font-size:.58rem;color:var(--ink3);margin-top:.15rem}
+.cc-origin{font-size:.66rem;color:var(--ink3);margin-top:.1rem}
+.gas-bar{display:flex;height:38px;border-radius:var(--radius-sm);overflow:hidden;margin-bottom:1rem}
+.gas-bar-seg{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.62rem;font-weight:600;color:var(--bg);transition:flex .4s}
+.gas-legend{display:grid;gap:.55rem}
+.gas-leg-row{display:flex;align-items:center;gap:.6rem;font-size:.82rem}
+.gas-leg-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
 .gas-leg-label{color:var(--ink2);flex:1}
 .gas-leg-val{font-family:var(--mono);font-weight:600;color:var(--ink)}
-
-/* OIL TIMELINE */
 .oil-tl{position:relative;padding-left:24px}
 .oil-tl::before{content:'';position:absolute;left:7px;top:4px;bottom:4px;width:2px;background:var(--rule2)}
-.oil-tl-step{position:relative;padding:0 0 1.4rem .8rem}
+.oil-tl-step{position:relative;padding:0 0 1.3rem .8rem}
 .oil-tl-step:last-child{padding-bottom:0}
-.oil-tl-step::before{content:'';position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
-.oil-tl-age{font-family:var(--mono);font-size:.6rem;color:var(--accent);font-weight:600;letter-spacing:.04em}
-.oil-tl-title{font-weight:600;font-size:.8rem;color:var(--ink);margin-top:.1rem}
-.oil-tl-desc{font-size:.7rem;color:var(--ink3);line-height:1.5;margin-top:.1rem}
+.oil-tl-step::before{content:'';position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--panel)}
+.oil-tl-age{font-family:var(--mono);font-size:.64rem;color:var(--accent2);font-weight:600;letter-spacing:.04em}
+.oil-tl-title{font-weight:600;font-size:.86rem;color:var(--ink);margin-top:.1rem}
+.oil-tl-desc{font-size:.78rem;color:var(--ink3);line-height:1.5;margin-top:.1rem}
 
-/* AT LIVE FUEL PRICES */
-.at-price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--rule);margin-top:.8rem}
-.at-price-card{background:var(--bg);padding:.7rem .8rem;text-align:center}
+/* ---------- counter ---------- */
+.counter{font-family:var(--mono);font-size:clamp(2rem,6vw,3.8rem);font-weight:700;letter-spacing:-.04em;line-height:1;margin:.6rem 0 .5rem;color:var(--ink)}
+.odo-wrap{display:inline-flex;gap:3px;overflow:hidden;vertical-align:bottom}
+.odo-digit{display:inline-block;width:.9em;height:1.2em;overflow:hidden;position:relative;background:var(--bg3);border:1px solid var(--rule2);border-radius:4px;text-align:center}
+.odo-digit.comma{background:none;border:none;width:.3em}
+.odo-strip{position:absolute;left:0;right:0;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.odo-strip span{display:block;height:1.2em;line-height:1.2em;font-family:var(--mono);font-weight:700}
+
+/* ---------- tools ---------- */
+.tool-input{font-family:var(--mono);font-size:.82rem;background:var(--bg3);border:1px solid var(--rule2);color:var(--ink);padding:.5rem .7rem;border-radius:var(--radius-sm);width:100%;outline:none}
+.tool-input:focus{border-color:var(--accent)}
+.tool-label{font-family:var(--mono);font-size:.62rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.35rem}
+.tool-result{font-family:var(--mono);font-size:1.2rem;font-weight:700;color:var(--accent2);margin-top:.6rem}
+.tool-sub{font-size:.75rem;color:var(--ink3);margin-top:.2rem}
+.tool-slider{-webkit-appearance:none;appearance:none;width:100%;height:5px;background:var(--bg4);border-radius:3px;outline:none}
+.tool-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--accent);border-radius:50%;cursor:pointer;border:3px solid var(--panel)}
+.tool-slider::-moz-range-thumb{width:16px;height:16px;background:var(--accent);border-radius:50%;cursor:pointer;border:3px solid var(--panel)}
+.tool-btn{font-family:var(--mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.06em;padding:.45rem 1rem;background:transparent;color:var(--ink3);border:1px solid var(--rule2);border-radius:99px;cursor:pointer;transition:all .15s}
+.tool-btn:hover{color:var(--ink);border-color:var(--ink4)}
+.tool-btn.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.converter-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:.6rem;align-items:end}
+.converter-arrow{font-family:var(--mono);color:var(--accent);font-size:1rem;text-align:center;padding-bottom:.6rem}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.8rem}
+.quiz-opt{font-family:var(--mono);font-size:.8rem;padding:.7rem;background:var(--bg3);border:1px solid var(--rule2);border-radius:var(--radius-sm);cursor:pointer;text-align:center;transition:all .15s;color:var(--ink)}
+.quiz-opt:hover{border-color:var(--ink4);background:var(--bg4)}
+.quiz-opt.correct{border-color:var(--green);background:var(--green-dim);color:var(--green)}
+.quiz-opt.wrong{border-color:var(--red);background:var(--red-dim);color:var(--red)}
+.quiz-score{font-family:var(--mono);font-size:.68rem;color:var(--ink3)}
+.quiz-date{font-family:var(--serif);font-size:1.4rem;color:var(--ink);margin:.5rem 0}
+.quiz-hint{font-size:.75rem;color:var(--ink3);margin-top:.3rem}
+.co2-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin-top:.9rem}
+.co2-item{text-align:center;padding:.7rem;background:var(--bg3);border:1px solid var(--rule);border-radius:var(--radius-sm)}
+.co2-val{font-family:var(--mono);font-size:1rem;font-weight:700;color:var(--accent2)}
+.co2-unit{font-family:var(--mono);font-size:.58rem;color:var(--ink2);text-transform:uppercase;margin-top:.1rem}
+.co2-desc{font-size:.66rem;color:var(--ink3);margin-top:.2rem}
+
+/* ---------- Austria ---------- */
+.at-price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.8rem}
+.at-price-card{background:var(--bg2);border:1px solid var(--rule);border-radius:var(--radius-sm);padding:.75rem .8rem;text-align:center}
 .at-price-card:hover{background:var(--bg3)}
-.at-price-region{font-family:var(--mono);font-size:.55rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em}
-.at-price-val{font-family:var(--mono);font-size:1rem;font-weight:700;color:var(--ink);margin-top:.2rem}
+.at-price-region{font-family:var(--mono);font-size:.58rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em}
+.at-price-val{font-family:var(--mono);font-size:1.05rem;font-weight:700;color:var(--ink);margin-top:.2rem}
 .at-price-val .at-cheap{color:var(--green)}
 .at-price-val .at-exp{color:var(--red)}
-.at-avg-row{display:flex;justify-content:center;gap:2rem;margin-top:.8rem;flex-wrap:wrap}
+.at-avg-row{display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap}
 .at-avg-item{text-align:center}
-.at-avg-label{font-family:var(--mono);font-size:.55rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em}
-.at-avg-val{font-family:var(--mono);font-size:1.6rem;font-weight:700;color:var(--accent);line-height:1.1}
-.at-avg-sub{font-size:.65rem;color:var(--ink3);margin-top:.15rem}
-.at-badge{display:inline-block;font-family:var(--mono);font-size:.5rem;font-weight:600;padding:2px 6px;border-radius:2px;background:var(--red-dim);color:var(--red);letter-spacing:.06em;text-transform:uppercase;margin-left:.4rem}
+.at-avg-label{font-family:var(--mono);font-size:.6rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em}
+.at-avg-val{font-family:var(--mono);font-size:1.8rem;font-weight:700;color:var(--accent2);line-height:1.15}
+.at-avg-sub{font-size:.72rem;color:var(--ink3);margin-top:.15rem}
+.at-badge{display:inline-block;font-family:var(--mono);font-size:.56rem;font-weight:600;padding:2px 7px;border-radius:99px;background:var(--red-dim);color:#ef8a7d;letter-spacing:.06em;text-transform:uppercase;margin-left:.45rem;vertical-align:middle}
 
-/* SUBTLE BORDER GLOW ON CHART SECTIONS */
-#history-section{border-left:2px solid transparent;transition:border-color .4s}
-#history-section:hover{border-left-color:var(--accent)}
-#inventory-section{border-left:2px solid transparent;transition:border-color .4s}
-#inventory-section:hover{border-left-color:var(--accent)}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--rule);margin-top:clamp(2rem,5vw,3.5rem);background:var(--bg2)}
+.foot .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1.5rem;padding-top:1.6rem;padding-bottom:1.6rem;font-size:.8rem;color:var(--ink3)}
+.foot h4{font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink2);font-weight:500;margin-bottom:.5rem}
+.foot ul{list-style:none;display:grid;gap:.25rem}
+.foot .brandline{font-family:var(--serif);font-size:1.2rem;color:var(--ink)}
+@media(max-width:760px){.foot .wrap{grid-template-columns:1fr}}
 
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.section,.gcell,.stat-card{animation:fadeIn .4s ease both}
-@media(max-width:700px){
-  .masthead,.section,.gcell{padding:.8rem .7rem;overflow-x:hidden}
-  .stats-row .stat-card{padding:.7rem .8rem}
-  .ticker{padding:.5rem .7rem;gap:1.2rem}
-  .tabs{flex-wrap:wrap;gap:0}
-  .tab{flex:1;min-width:0;text-align:center;font-size:.55rem;padding:.4rem .5rem}
-  .dtable{font-size:.72rem;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .dtable th,.dtable td{padding:.5rem .3rem}
-  .flow-row{flex-wrap:wrap;gap:.3rem}
-  .flow-row:hover{margin:0 -.7rem;padding-left:.7rem;padding-right:.7rem}
-  .flow-bar{max-width:none;flex:1 1 100%;order:5}
-  .flow-from{min-width:70px;font-size:.72rem}
-  .flow-to{min-width:50px;font-size:.72rem}
-  .flow-vol{font-size:.72rem}
-  .crack-step{gap:.5rem}
-  .crack-title{font-size:.76rem}
-  .crack-desc{font-size:.68rem}
-  .mol-tag{font-size:.55rem;padding:1px 4px}
-  .dp-row{flex-wrap:wrap;gap:.2rem}
-  .dp-row-bar{width:80px}
-  .map-tooltip{font-size:.68rem;max-width:180px}
-  .section-header{font-size:.5rem;flex-wrap:wrap;gap:.3rem}
-  .foot{padding:.8rem .7rem;flex-direction:column;gap:.3rem}
-  .grid-2{overflow-x:hidden}
-  .heatmap{width:100%;table-layout:fixed}
-  .heatmap td{min-width:0;padding:2px 1px;font-size:.42rem;letter-spacing:-.02em}
-  .heatmap th{padding:2px 1px;font-size:.42rem}
-  .heatmap th:first-child,.heatmap td:first-child{width:2.6em}
-  .chart-wrap{overflow-x:hidden}
-  .petro-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
-  .petro-icon{font-size:1.2rem}
-  .barrel-powers{grid-template-columns:repeat(2,1fr);gap:.8rem}
-  .cc-swatch{min-width:80px;padding:.7rem .4rem .6rem}
-  .cc-dot{width:36px;height:36px}
-  .oil-quote{padding:1.5rem 1rem}
-  .scale-grid{grid-template-columns:repeat(2,1fr);gap:.8rem}
-  .tanker-row{gap:.8rem}
+/* ---------- motion (progressive) ---------- */
+html.anim .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+html.anim .reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
-@media(max-width:400px){
-  .stat-card{min-width:100%}
-  .grid-2{grid-template-columns:1fr}
-  .masthead h1{font-size:1.5rem}
+@media print{.chapnav,.ticker{display:none}.panel{break-inside:avoid}}
+
+/* ---------- small screens ---------- */
+@media(max-width:700px){
+  html{font-size:16px}
+  .status{align-items:flex-start;text-align:left}
+  .tick-note{display:none}
+  .dtable{font-size:.78rem}
+  .flow-row{grid-template-columns:auto auto auto 1fr;font-size:.8rem}
+  .flow-row .flow-bar{grid-column:1/-1;order:5}
+  .heatmap{font-size:.5rem;border-spacing:1px}
+  .heatmap td{min-width:0;padding:3px 1px}
+  .barrel-powers,.scale-grid{grid-template-columns:repeat(2,1fr);gap:1rem}
+  .depth-label{min-width:110px}
+  .map-legend{display:none}
 }
 </style>
 </head>
 <body>
+<a href="#markets" class="tab" style="position:absolute;left:-999px;top:0" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Skip to content</a>
 
 <header class="masthead">
-  <h1>CRUDE <span>&middot;</span> Monitor</h1>
-  <div class="masthead-meta"><span class="live-dot"></span>Oil &amp; Refinery Dashboard<br><span id="dateStr"></span></div>
+  <div class="wrap">
+    <div class="brand">
+      <h1>CRUDE <em>&middot;</em> Monitor</h1>
+      <p>Oil markets, refining and the world of crude &mdash; live benchmark prices from the US EIA, plus everything a barrel turns into.</p>
+    </div>
+    <div class="status">
+      <span class="pill" id="data-status" data-state="loading"><span class="dot"></span><span id="data-status-text">Loading EIA data&hellip;</span></span>
+      <span id="dateStr"></span>
+    </div>
+  </div>
 </header>
-<div class="ticker" id="ticker"></div>
-<div class="stats-row" id="stats"></div>
 
-<div class="section reveal" id="history-section">
-  <div class="section-header"><span>Historical Benchmark Prices</span><span id="history-info" style="color:var(--ink3)">Brent &amp; WTI weekly spot &middot; EIA</span></div>
-  <div class="tabs" id="history-tabs">
-    <button class="tab" onclick="setHistoryRange('1Y')">1Y</button>
-    <button class="tab" onclick="setHistoryRange('5Y')">5Y</button>
-    <button class="tab active" onclick="setHistoryRange('Max')">Max</button>
+<nav class="chapnav" aria-label="Chapters">
+  <div class="wrap" id="chapnav">
+    <a href="#markets"><span>01</span>Markets</a>
+    <a href="#analytics"><span>02</span>Analytics</a>
+    <a href="#refining"><span>03</span>Refining</a>
+    <a href="#world"><span>04</span>World</a>
+    <a href="#everyday"><span>05</span>Everyday</a>
+    <a href="#austria"><span>06</span>Austria</a>
+    <a href="#tools"><span>07</span>Tools</a>
   </div>
-  <div id="history-loading" style="text-align:center;padding:3rem 0;color:var(--ink3);font-family:var(--mono);font-size:.75rem">Loading price data&hellip;</div>
-  <div class="chart-wrap" style="height:340px;display:none" id="history-chart-wrap"><canvas id="historyChart"></canvas></div>
-  <div class="chart-wrap" style="height:120px;display:none;margin-top:.5rem" id="spread-chart-wrap">
-    <div style="font-family:var(--mono);font-size:.55rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink3);margin-bottom:.3rem">Brent&ndash;WTI Spread</div>
-    <canvas id="spreadChart"></canvas>
-  </div>
-</div>
+</nav>
 
-<div class="section reveal" id="inventory-section">
-  <div class="section-header"><span>US Crude Oil Inventories</span><span id="inv-info" style="color:var(--ink3)">Weekly commercial stocks &middot; EIA</span></div>
-  <div id="inv-loading" style="text-align:center;padding:2rem 0;color:var(--ink3);font-family:var(--mono);font-size:.75rem">Loading inventory data&hellip;</div>
-  <div class="chart-wrap" style="height:260px;display:none" id="inv-chart-wrap"><canvas id="invChart"></canvas></div>
-</div>
+<div class="ticker" aria-label="Live prices"><div class="wrap" id="ticker"></div></div>
 
-<div class="grid-2 reveal" id="analytics-section">
-  <div class="gcell">
-    <div class="section-header"><span>Brent Monthly Returns</span><span style="color:var(--ink3)">% change</span></div>
-    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-height:360px" id="heatmap-wrap"></div>
-  </div>
-  <div class="gcell">
-    <div class="section-header"><span>Seasonal Pattern</span><span style="color:var(--ink3)">Avg. monthly return since 1987</span></div>
-    <div class="chart-wrap" style="height:320px"><canvas id="seasonChart"></canvas></div>
-  </div>
-</div>
+<main>
+<!-- ============ 01 MARKETS ============ -->
+<section class="chapter" id="markets">
+  <div class="wrap">
+    <div class="chap-head"><span class="chap-no">01</span><h2>Markets</h2><p>Weekly spot prices for the two global benchmarks, their spread and US commercial crude stocks &mdash; straight from the US Energy Information Administration.</p></div>
 
-<div class="grid-2 reveal">
-  <div class="gcell">
-    <div class="section-header"><span>12-Week Rolling Volatility</span><span style="color:var(--ink3)">Annualized %</span></div>
-    <div class="chart-wrap" style="height:220px"><canvas id="volChart"></canvas></div>
-  </div>
-  <div class="gcell">
-    <div class="section-header"><span>Weekly Returns Distribution</span><span style="color:var(--ink3)">Brent % change</span></div>
-    <div class="chart-wrap" style="height:220px"><canvas id="histogramChart"></canvas></div>
-  </div>
-</div>
+    <div class="grid g4" id="kpis">
+      <div class="panel kpi" id="kpi-brent"><div class="kpi-top"><span class="kpi-label"><i style="background:var(--accent2)"></i>Brent</span><span class="kpi-chg" data-k="chg"></span></div><div class="skeleton"></div></div>
+      <div class="panel kpi" id="kpi-wti"><div class="kpi-top"><span class="kpi-label"><i style="background:var(--blue)"></i>WTI</span><span class="kpi-chg" data-k="chg"></span></div><div class="skeleton"></div></div>
+      <div class="panel kpi" id="kpi-spread"><div class="kpi-top"><span class="kpi-label"><i style="background:var(--green)"></i>Brent&ndash;WTI spread</span><span class="kpi-chg" data-k="chg"></span></div><div class="skeleton"></div></div>
+      <div class="panel kpi" id="kpi-stocks"><div class="kpi-top"><span class="kpi-label"><i style="background:var(--ink3)"></i>US crude stocks</span><span class="kpi-chg" data-k="chg"></span></div><div class="skeleton"></div></div>
+    </div>
 
-<div class="section reveal">
-  <div class="section-header"><span>Global Oil Fields &amp; Production Regions</span><span id="map-info" style="color:var(--accent)">Tap / hover for details</span></div>
-  <div id="map-container">
-    <div class="map-tooltip" id="map-tt"></div>
-    <div class="map-legend" id="map-legend"></div>
-  </div>
-</div>
-
-<div class="grid-2 reveal">
-  <div class="gcell">
-    <div class="section-header"><span>Atmospheric Distillation</span><span>Click for details</span></div>
-    <table class="dtable"><thead><tr><th>Fraction</th><th class="r">Temp.</th><th style="width:80px"></th><th class="r">Share</th></tr></thead><tbody id="frac-tbody"></tbody></table>
-    <div class="detail-panel" id="frac-detail"></div>
-  </div>
-  <div class="gcell">
-    <div class="section-header"><span>Benchmark Crude Oils</span><span>API&deg; / Sulfur%</span></div>
-    <table class="dtable"><thead><tr><th>Grade</th><th>Type</th><th class="r">API</th><th class="r">S%</th></tr></thead><tbody id="crude-tbody"></tbody></table>
-    <div class="detail-panel" id="crude-detail"></div>
-  </div>
-</div>
-
-<div class="grid-2 reveal">
-  <div class="gcell">
-    <div class="section-header"><span>What One Barrel Yields</span><span>1 bbl = 42 gal &rarr; ~45 gal output</span></div>
-    <div class="chart-wrap" style="height:240px"><canvas id="barrelChart"></canvas></div>
-  </div>
-  <div class="gcell">
-    <div class="section-header"><span>Refinery Yield by Grade</span></div>
-    <div class="tabs" id="yield-tabs"></div>
-    <div class="chart-wrap" style="height:220px"><canvas id="yieldChart"></canvas></div>
-  </div>
-</div>
-
-<div class="grid-2 reveal">
-  <div class="gcell">
-    <div class="section-header"><span>Catalytic Cracking (FCC)</span></div>
-    <div class="section-sub">Breaking heavy molecules into lighter products</div>
-    <div id="cracking"></div>
-  </div>
-  <div class="gcell">
-    <div class="section-header"><span>Major Trade Flows</span><span>M bbl/d</span></div>
-    <div class="tabs" id="trade-tabs"></div>
-    <div id="trade-list"></div>
-  </div>
-</div>
-
-<div class="section reveal">
-  <div class="section-header"><span>Molecular Composition &mdash; Light vs. Heavy</span></div>
-  <div class="chart-wrap" style="height:220px"><canvas id="molChart"></canvas></div>
-</div>
-
-<!-- LIVE CONSUMPTION COUNTER -->
-<div class="section reveal" style="text-align:center;padding:2.5rem 2rem">
-  <div class="section-header" style="justify-content:center"><span>World Oil Consumption &mdash; Live</span></div>
-  <div id="oil-counter" style="font-family:var(--mono);font-size:clamp(2.2rem,6vw,4rem);font-weight:700;letter-spacing:-.04em;line-height:1;margin:1rem 0 .3rem;color:var(--ink)">0</div>
-  <div style="font-family:var(--mono);font-size:.65rem;color:var(--ink3);letter-spacing:.08em;text-transform:uppercase">barrels consumed since you opened this page</div>
-  <div style="font-family:var(--mono);font-size:.7rem;color:var(--ink3);margin-top:.8rem">~101 million bbl/day &middot; ~1,169 bbl/second</div>
-</div>
-
-<!-- OIL IS EVERYWHERE -->
-<div class="section reveal">
-  <div class="section-header"><span>Oil Is Everywhere</span><span style="color:var(--ink3)">Petroleum-based products</span></div>
-  <div class="petro-grid" id="petro-grid"></div>
-</div>
-
-<!-- ONE BARREL POWERS -->
-<div class="section reveal" style="text-align:center;padding:2.5rem 2rem">
-  <div class="section-header" style="justify-content:center"><span>What One Barrel Can Do</span></div>
-  <div class="barrel-powers" id="barrel-powers"></div>
-</div>
-
-<!-- CRUDE COLORS -->
-<div class="section reveal">
-  <div class="section-header"><span>The Colors of Crude</span><span style="color:var(--ink3)">Actual appearance by grade</span></div>
-  <div class="crude-colors" id="crude-colors"></div>
-</div>
-
-<!-- PUMP PRICE BREAKDOWN -->
-<div class="grid-2 reveal">
-  <div class="gcell">
-    <div class="section-header"><span>Where Your Gas Dollar Goes</span><span style="color:var(--ink3)">US avg. 2025</span></div>
-    <div id="gas-breakdown"></div>
-  </div>
-  <div class="gcell">
-    <div class="section-header"><span>From Plankton to Pump</span><span style="color:var(--ink3)">How oil forms</span></div>
-    <div id="oil-timeline"></div>
-  </div>
-</div>
-
-<!-- OIL QUOTES -->
-<div class="section reveal" style="border-bottom:1px solid var(--rule)">
-  <div class="oil-quote" id="oil-quote"></div>
-</div>
-
-
-<!-- DAILY OUTPUT SCALE -->
-<div class="section reveal" style="text-align:center;padding:2.5rem 2rem">
-  <div class="section-header" style="justify-content:center"><span>Daily World Output Equals&hellip;</span></div>
-  <div class="scale-grid" id="scale-grid"></div>
-</div>
-
-<!-- DEPTH GAUGE + TOP PRODUCERS -->
-<div class="grid-2 reveal">
-  <div class="gcell">
-    <div class="section-header"><span>How Deep We Drill</span><span style="color:var(--ink3)">Meters below surface</span></div>
-    <div class="depth-gauge" id="depth-gauge"></div>
-  </div>
-  <div class="gcell">
-    <div class="section-header"><span>Top Oil Producers</span><span style="color:var(--ink3)">M bbl/d &middot; 2025</span></div>
-    <div id="top-producers"></div>
-  </div>
-</div>
-
-<!-- TANKER SIZE COMPARISON -->
-<div class="section reveal">
-  <div class="section-header"><span>Tanker Size Comparison</span><span style="color:var(--ink3)">Deadweight tonnage &middot; proportional</span></div>
-  <div class="tanker-wrap"><div class="tanker-row" id="tanker-row"></div></div>
-</div>
-
-<!-- INTERACTIVE: FUEL COST CALCULATOR + UNIT CONVERTER -->
-<div class="grid-2 reveal">
-  <div class="gcell">
-    <div class="section-header"><span>Fuel Cost Calculator <span class="at-badge">AT &middot; Live</span></span><span style="color:var(--accent)">Interactive</span></div>
-    <div style="margin-bottom:.6rem">
-      <div class="tool-label">Fuel type</div>
-      <div style="display:flex;gap:.3rem;margin-top:.3rem" id="fuel-type-btns">
-        <button class="tool-btn active" data-t="gasoline">Super 95</button>
-        <button class="tool-btn" data-t="diesel">Diesel</button>
+    <div class="panel reveal" id="history-section" style="margin-bottom:var(--gap)">
+      <div class="panel-head"><h3>Historical benchmark prices</h3><span class="panel-meta" id="history-info">Brent &amp; WTI weekly spot &middot; EIA</span></div>
+      <div class="tabs" id="history-tabs" role="group" aria-label="Range">
+        <button class="tab" onclick="setHistoryRange('1Y')">1Y</button>
+        <button class="tab" onclick="setHistoryRange('5Y')">5Y</button>
+        <button class="tab active" onclick="setHistoryRange('Max')">Max</button>
+      </div>
+      <div class="state" id="history-loading"><span>Loading price data&hellip;</span></div>
+      <div class="chart-wrap" style="height:clamp(260px,40vw,380px);display:none" id="history-chart-wrap"><canvas id="historyChart" aria-label="Brent and WTI price history"></canvas></div>
+      <div class="chart-wrap" style="height:120px;display:none;margin-top:1rem" id="spread-chart-wrap">
+        <div class="panel-meta" style="margin-bottom:.3rem">Brent&ndash;WTI spread &middot; $/bbl</div>
+        <canvas id="spreadChart" aria-label="Brent minus WTI spread"></canvas>
       </div>
     </div>
-    <div class="tool-label">Tank size</div>
-    <div style="display:flex;align-items:center;gap:.8rem">
-      <input type="range" class="tool-slider" id="tank-slider" min="10" max="120" value="50" step="5">
-      <span id="tank-val" style="font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--ink);min-width:40px">50 L</span>
-    </div>
-    <div id="fuel-result"></div>
-  </div>
-  <div class="gcell">
-    <div class="section-header"><span>Unit Converter</span><span style="color:var(--accent)">Interactive</span></div>
-    <div class="converter-grid">
-      <div>
-        <div class="tool-label">Amount</div>
-        <input type="number" class="tool-input" id="conv-input" value="1" min="0" step="any">
-      </div>
-      <div class="converter-arrow">&rarr;</div>
-      <div>
-        <div class="tool-label">Result</div>
-        <div id="conv-result" class="tool-result" style="font-size:.9rem">—</div>
-      </div>
-    </div>
-    <div style="display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.8rem" id="conv-units"></div>
-  </div>
-</div>
 
-<!-- LIVE FUEL PRICES AUSTRIA — E-Control API -->
-<div class="section reveal" id="at-fuel-section">
-  <div class="section-header"><span>Live Fuel Prices Austria <span class="at-badge">AT &middot; Live</span></span><span style="color:var(--ink3)">E-Control Spritpreisrechner &middot; updated every load</span></div>
-  <div id="at-fuel-loading" style="text-align:center;padding:1rem 0;color:var(--ink3);font-family:var(--mono);font-size:.7rem"><span class="live-dot"></span> Fetching live prices from E-Control&hellip;</div>
-  <div id="at-fuel-content" style="display:none">
-    <div class="at-avg-row" id="at-avg"></div>
-    <div style="margin-top:.6rem;font-family:var(--mono);font-size:.55rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;text-align:center">Average by Bundesland</div>
-    <div style="display:flex;gap:.3rem;justify-content:center;margin:.6rem 0" id="at-fuel-toggle">
-      <button class="tool-btn active" data-t="SUP">Super 95</button>
-      <button class="tool-btn" data-t="DIE">Diesel</button>
+    <div class="panel reveal" id="inventory-section">
+      <div class="panel-head"><h3>US crude oil inventories</h3><span class="panel-meta" id="inv-info">Weekly commercial stocks excl. SPR &middot; EIA</span></div>
+      <div class="state" id="inv-loading"><span>Loading inventory data&hellip;</span></div>
+      <div class="chart-wrap" style="height:260px;display:none" id="inv-chart-wrap"><canvas id="invChart" aria-label="US crude inventories"></canvas></div>
     </div>
-    <div class="at-price-grid" id="at-grid"></div>
-    <div style="font-family:var(--mono);font-size:.5rem;color:var(--ink4);margin-top:.6rem;text-align:right" id="at-ts"></div>
   </div>
-</div>
+</section>
 
-<!-- INTERACTIVE: QUIZ + CO2 CALCULATOR -->
-<div class="grid-2 reveal">
-  <div class="gcell">
-    <div class="section-header"><span>Guess the Oil Price</span><span class="quiz-score" id="quiz-score">0 / 0</span></div>
-    <div id="quiz-area">
-      <div style="text-align:center;padding:1rem 0;color:var(--ink3);font-family:var(--mono);font-size:.7rem">Loading quiz data&hellip;</div>
+<!-- ============ 02 ANALYTICS ============ -->
+<section class="chapter" id="analytics">
+  <div class="wrap">
+    <div class="chap-head"><span class="chap-no">02</span><h2>Analytics</h2><p>Brent since 1987 through four lenses: monthly returns, seasonality, volatility and how often big weekly moves happen.</p></div>
+    <div class="grid g2 reveal" id="analytics-section">
+      <div class="panel">
+        <div class="panel-head"><h3>Brent monthly returns</h3><span class="panel-meta">% change</span></div>
+        <div id="heatmap-wrap"><div class="state small">Waiting for price data&hellip;</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Seasonal pattern</h3><span class="panel-meta">Avg. monthly return since 1987</span></div>
+        <div class="chart-wrap" style="height:320px"><canvas id="seasonChart"></canvas></div>
+      </div>
+    </div>
+    <div class="grid g2 reveal">
+      <div class="panel">
+        <div class="panel-head"><h3>12-week rolling volatility</h3><span class="panel-meta">Annualized %</span></div>
+        <div class="chart-wrap" style="height:230px"><canvas id="volChart"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Weekly returns distribution</h3><span class="panel-meta">Brent % change</span></div>
+        <div class="chart-wrap" style="height:230px"><canvas id="histogramChart"></canvas></div>
+      </div>
     </div>
   </div>
-  <div class="gcell">
-    <div class="section-header"><span>CO&#8322; Footprint</span><span style="color:var(--accent)">Interactive</span></div>
-    <div class="tool-label">Barrels of oil</div>
-    <div style="display:flex;align-items:center;gap:.8rem">
-      <input type="range" class="tool-slider" id="co2-slider" min="1" max="1000" value="100" step="1">
-      <span id="co2-val" style="font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--ink);min-width:55px">100 bbl</span>
+</section>
+
+<!-- ============ 03 REFINING ============ -->
+<section class="chapter" id="refining">
+  <div class="wrap">
+    <div class="chap-head"><span class="chap-no">03</span><h2>Refining</h2><p>What happens inside a refinery &mdash; from the distillation tower to the catalytic cracker &mdash; and why a heavy sour crude yields different products than a light sweet one.</p></div>
+    <div class="grid g2 reveal">
+      <div class="panel">
+        <div class="panel-head"><h3>Atmospheric distillation</h3><span class="panel-meta accent">Click a fraction</span></div>
+        <div class="scroll-x"><table class="dtable"><thead><tr><th>Fraction</th><th class="r">Temp.</th><th style="width:80px"></th><th class="r">Share</th></tr></thead><tbody id="frac-tbody"></tbody></table></div>
+        <div class="detail-panel" id="frac-detail"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Benchmark crude oils</h3><span class="panel-meta accent">Click a grade &middot; API&deg; / sulfur</span></div>
+        <div class="scroll-x"><table class="dtable"><thead><tr><th>Grade</th><th>Type</th><th class="r">API</th><th class="r">S%</th></tr></thead><tbody id="crude-tbody"></tbody></table></div>
+        <div class="detail-panel" id="crude-detail"></div>
+      </div>
     </div>
-    <div id="co2-result" class="tool-result">—</div>
-    <div class="co2-compare" id="co2-compare"></div>
+    <div class="grid g2 reveal">
+      <div class="panel">
+        <div class="panel-head"><h3>What one barrel yields</h3><span class="panel-meta">42 gal in &rarr; ~45 gal out</span></div>
+        <div class="chart-wrap" style="height:250px"><canvas id="barrelChart"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Refinery yield by grade</h3></div>
+        <div class="tabs" id="yield-tabs"></div>
+        <div class="chart-wrap" style="height:230px"><canvas id="yieldChart"></canvas></div>
+      </div>
+    </div>
+    <div class="grid g2 reveal">
+      <div class="panel">
+        <div class="panel-head"><h3>Catalytic cracking (FCC)</h3></div>
+        <div class="section-sub">Breaking heavy molecules into lighter products</div>
+        <div id="cracking"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Molecular composition</h3><span class="panel-meta">Light vs. heavy crude</span></div>
+        <div class="chart-wrap" style="height:300px"><canvas id="molChart"></canvas></div>
+      </div>
+    </div>
+    <div class="panel reveal">
+      <div class="panel-head"><h3>The colors of crude</h3><span class="panel-meta">Actual appearance by grade</span></div>
+      <div class="crude-colors" id="crude-colors"></div>
+    </div>
   </div>
-</div>
+</section>
+
+<!-- ============ 04 WORLD ============ -->
+<section class="chapter" id="world">
+  <div class="wrap">
+    <div class="chap-head"><span class="chap-no">04</span><h2>World</h2><p>Where oil comes from, where it goes and how big the business really is.</p></div>
+    <div class="stats-row" id="stats"></div>
+    <div class="panel flush reveal" style="margin-bottom:var(--gap)">
+      <div class="map-head"><div class="panel-head"><h3>Global oil fields &amp; production regions</h3><span class="panel-meta accent" id="map-info">Tap / hover for details</span></div></div>
+      <div id="map-container">
+        <div class="map-tooltip" id="map-tt"></div>
+        <div class="map-legend" id="map-legend"></div>
+      </div>
+    </div>
+    <div class="grid g2 reveal">
+      <div class="panel">
+        <div class="panel-head"><h3>Major trade flows</h3><span class="panel-meta">M bbl/d</span></div>
+        <div class="tabs" id="trade-tabs"></div>
+        <div id="trade-list"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Top oil producers</h3><span class="panel-meta">M bbl/d &middot; 2025</span></div>
+        <div id="top-producers"></div>
+      </div>
+    </div>
+    <div class="panel reveal" style="margin-bottom:var(--gap)">
+      <div class="panel-head"><h3>Tanker size comparison</h3><span class="panel-meta">Deadweight tonnage &middot; to scale</span></div>
+      <div class="tanker-wrap"><div class="tanker-row" id="tanker-row"></div></div>
+    </div>
+    <div class="grid g2 reveal">
+      <div class="panel">
+        <div class="panel-head"><h3>How deep we drill</h3><span class="panel-meta">Meters below surface</span></div>
+        <div class="depth-gauge" id="depth-gauge"></div>
+      </div>
+      <div class="panel center">
+        <div class="panel-head"><h3>Daily world output equals&hellip;</h3></div>
+        <div class="scale-grid" id="scale-grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 EVERYDAY ============ -->
+<section class="chapter" id="everyday">
+  <div class="wrap">
+    <div class="chap-head"><span class="chap-no">05</span><h2>Everyday</h2><p>Oil is not just fuel. A look at consumption in real time, the products around you and how a barrel came to be.</p></div>
+    <div class="grid g2 reveal">
+      <div class="panel center">
+        <div class="panel-head"><h3>World oil consumption &mdash; live</h3></div>
+        <div id="oil-counter" class="counter">0</div>
+        <div class="panel-meta">barrels consumed since you opened this page</div>
+        <div class="kpi-sub" style="margin-top:.6rem">~104 million bbl/day &middot; ~1,200 bbl/second</div>
+      </div>
+      <div class="panel center">
+        <div class="panel-head"><h3>What one barrel can do</h3></div>
+        <div class="barrel-powers" id="barrel-powers"></div>
+      </div>
+    </div>
+    <div class="panel reveal" style="margin-bottom:var(--gap)">
+      <div class="panel-head"><h3>Oil is everywhere</h3><span class="panel-meta">Petroleum-based products</span></div>
+      <div class="petro-grid" id="petro-grid"></div>
+    </div>
+    <div class="grid g2 reveal">
+      <div class="panel">
+        <div class="panel-head"><h3>Where your gas dollar goes</h3><span class="panel-meta">US avg. 2025</span></div>
+        <div id="gas-breakdown"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>From plankton to pump</h3><span class="panel-meta">How oil forms</span></div>
+        <div id="oil-timeline"></div>
+      </div>
+    </div>
+    <div class="panel reveal"><div class="oil-quote" id="oil-quote"></div></div>
+  </div>
+</section>
+
+<!-- ============ 06 AUSTRIA ============ -->
+<section class="chapter" id="austria">
+  <div class="wrap">
+    <div class="chap-head"><span class="chap-no">06</span><h2>Austria</h2><p>Live pump prices from the E-Control Spritpreisrechner &mdash; averages per Bundesland and what a full tank costs today.</p></div>
+    <div class="grid g-7-5">
+      <div class="panel reveal" id="at-fuel-section">
+        <div class="panel-head"><h3>Live fuel prices <span class="at-badge">AT &middot; live</span></h3><span class="panel-meta">E-Control &middot; refreshed on every visit</span></div>
+        <div class="state small" id="at-fuel-loading"><span>Fetching live prices from E-Control&hellip;</span></div>
+        <div id="at-fuel-content" style="display:none">
+          <div class="at-avg-row" id="at-avg"></div>
+          <div style="display:flex;gap:.3rem;justify-content:center;margin:1rem 0 .2rem" id="at-fuel-toggle">
+            <button class="tool-btn active" data-t="SUP">Super 95</button>
+            <button class="tool-btn" data-t="DIE">Diesel</button>
+          </div>
+          <div class="panel-meta" style="text-align:center">Average by Bundesland</div>
+          <div class="at-price-grid" id="at-grid"></div>
+          <div class="panel-meta" style="margin-top:.7rem;text-align:right;color:var(--ink4)" id="at-ts"></div>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="panel-head"><h3>Fuel cost calculator <span class="at-badge">AT &middot; live</span></h3></div>
+        <div style="margin-bottom:.9rem">
+          <div class="tool-label">Fuel type</div>
+          <div style="display:flex;gap:.3rem" id="fuel-type-btns">
+            <button class="tool-btn active" data-t="gasoline">Super 95</button>
+            <button class="tool-btn" data-t="diesel">Diesel</button>
+          </div>
+        </div>
+        <div class="tool-label">Tank size</div>
+        <div style="display:flex;align-items:center;gap:.8rem">
+          <input type="range" class="tool-slider" id="tank-slider" min="10" max="120" value="50" step="5" aria-label="Tank size in litres">
+          <span id="tank-val" class="mono" style="font-size:.85rem;font-weight:600;min-width:44px">50 L</span>
+        </div>
+        <div id="fuel-result"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 TOOLS ============ -->
+<section class="chapter" id="tools">
+  <div class="wrap">
+    <div class="chap-head"><span class="chap-no">07</span><h2>Tools</h2><p>Convert units, test your feel for historic prices and see what burning oil means for CO&#8322;.</p></div>
+    <div class="grid g3 reveal">
+      <div class="panel">
+        <div class="panel-head"><h3>Unit converter</h3></div>
+        <div class="converter-grid">
+          <div><div class="tool-label">Amount</div><input type="number" class="tool-input" id="conv-input" value="1" min="0" step="any" aria-label="Amount"></div>
+          <div class="converter-arrow">&rarr;</div>
+          <div><div class="tool-label">Result</div><div id="conv-result" class="tool-result" style="font-size:.95rem;margin-top:0">&mdash;</div></div>
+        </div>
+        <div style="display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.9rem" id="conv-units"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Guess the oil price</h3><span class="quiz-score" id="quiz-score">0 / 0</span></div>
+        <div id="quiz-area"><div class="state small">Loading quiz data&hellip;</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>CO&#8322; footprint</h3></div>
+        <div class="tool-label">Barrels of oil</div>
+        <div style="display:flex;align-items:center;gap:.8rem">
+          <input type="range" class="tool-slider" id="co2-slider" min="1" max="1000" value="100" step="1" aria-label="Barrels of oil">
+          <span id="co2-val" class="mono" style="font-size:.85rem;font-weight:600;min-width:64px;white-space:nowrap">100 bbl</span>
+        </div>
+        <div id="co2-result" class="tool-result">&mdash;</div>
+        <div class="co2-compare" id="co2-compare"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 
 <footer class="foot">
-  <span>CRUDE Monitor &mdash; illustrative data &middot; not investment advice</span>
-  <span>nginx &middot; Docker &middot; GitHub Actions</span>
+  <div class="wrap">
+    <div><div class="brandline">CRUDE &middot; Monitor</div><p style="margin-top:.4rem">Prices: weekly spot data from the US EIA (Brent RBRTE, WTI RWTC, Henry Hub RNGWHHD, commercial stocks WCESTUS1). Austrian pump prices: E-Control. Reference figures are illustrative &mdash; not investment advice.</p></div>
+    <div><h4>Data</h4><ul><li id="foot-asof">EIA data: loading&hellip;</li><li>Server cache 6 h &middot; browser cache 6 h</li></ul></div>
+    <div><h4>Built with</h4><ul><li>nginx &middot; Docker &middot; GitHub Actions</li><li>Chart.js &middot; D3</li></ul></div>
+  </div>
 </footer>
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
@@ -611,12 +656,40 @@ select.tool-input option{background:var(--bg3);color:var(--ink)}
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
 <script>
-var ACC='#d4723c',ACC2='#e8944e',GRN='#4a9e6a',RED='#c4463a',BLU='#4a8cc4',INK='#e8e5dd',INK2='#b0ada4',INK3='#7a776f',BG4='#242422',RULE='#2a2a27';
+var ACC='#e07b3f',ACC2='#f0a062',GRN='#56b07a',RED='#d65a4c',BLU='#5b9bd5',INK='#ece9e1',INK2='#b8b5ac',INK3='#8a877e',BG4='#232321',RULE='#252523';
+if(window.Chart){Chart.defaults.color=INK3;Chart.defaults.font.family='JetBrains Mono';Chart.defaults.borderColor='#1f1f1d'}
 document.getElementById('dateStr').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 
-/* SCROLL REVEAL */
-var revealObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');revealObs.unobserve(e.target)}})},{threshold:.1});
-document.querySelectorAll('.reveal').forEach(function(el){revealObs.observe(el)});
+/* SCROLL REVEAL — progressive: content stays visible without JS / with reduced motion */
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window))return;
+  document.documentElement.classList.add('anim');
+  var revealObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');revealObs.unobserve(e.target)}})},{threshold:.06,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){revealObs.observe(el)});
+})();
+
+/* CHAPTER NAV — highlight the chapter in view */
+(function(){
+  var links=[].slice.call(document.querySelectorAll('#chapnav a'));
+  if(!('IntersectionObserver' in window))return;
+  var byId={};links.forEach(function(a){byId[a.getAttribute('href').slice(1)]=a});
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting)return;
+      links.forEach(function(a){a.classList.remove('active')});
+      var a=byId[e.target.id];if(a){a.classList.add('active');if(a.scrollIntoView&&window.innerWidth<900){a.parentNode.scrollLeft=a.offsetLeft-16}}
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section.chapter').forEach(function(s){obs.observe(s)});
+})();
+
+/* DATA STATUS PILL */
+function setStatus(state,text){
+  var p=document.getElementById('data-status');if(!p)return;
+  p.setAttribute('data-state',state);document.getElementById('data-status-text').textContent=text;
+}
+function fmtDate(iso){try{return new Date(iso+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(e){return iso}}
 
 /* SPARKLINE HELPER — draws tiny SVG inline chart */
 function sparkSVG(pts,color,w,h){
@@ -629,8 +702,10 @@ function sparkSVG(pts,color,w,h){
 }
 
 /* TICKER */
-var tickers=[{l:'Brent',v:'...',c:'',u:1,id:'brent'},{l:'WTI',v:'...',c:'',u:1,id:'wti'},{l:'Dubai',v:'$76.55',c:'-0.34',u:0},{l:'OPEC Basket',v:'$79.10',c:'+0.56',u:1},{l:'Urals',v:'$65.20',c:'-1.12',u:0},{l:'EUR/USD',v:'1.0842',c:'+0.12%',u:1},{l:'Henry Hub',v:'...',c:'',u:1}];
-function renderTicker(){document.getElementById('ticker').innerHTML=tickers.map(function(t){return '<div class="tick"><span class="tick-label">'+t.l+'</span><span class="tick-val'+(t.spark?' live':'')+'">'+t.v+'</span>'+(t.spark||'')+(t.c?'<span class="tick-chg '+(t.u?'tick-up':'tick-dn')+'">'+(t.u?'\u25B2':'\u25BC')+' '+t.c+'</span>':'')+'</div>'}).join('')}
+/* Only real, live EIA values — no hard-coded quotes pretending to be live */
+var tickers=[{l:'Brent',v:'\u2026',c:'',u:1,id:'brent'},{l:'WTI',v:'\u2026',c:'',u:1,id:'wti'},{l:'Spread',v:'\u2026',c:'',u:1,id:'spread'},{l:'Henry Hub',v:'\u2026',c:'',u:1,id:'hh'},{l:'US stocks',v:'\u2026',c:'',u:1,id:'stocks'}];
+var tickerNote='weekly spot \u00b7 EIA';
+function renderTicker(){document.getElementById('ticker').innerHTML=tickers.map(function(t){return '<div class="tick"><span class="tick-label">'+t.l+'</span><span class="tick-val">'+t.v+'</span>'+(t.spark||'')+(t.c?'<span class="tick-chg '+(t.u?'tick-up':'tick-dn')+'">'+(t.u?'\u25B2':'\u25BC')+' '+t.c+'</span>':'')+'</div>'}).join('')+'<span class="tick-note">'+tickerNote+'</span>'}
 renderTicker();
 function updateTickerFromData(data){
   if(!data||data.length<2)return;
@@ -645,20 +720,20 @@ function updateTickerFromData(data){
     var cur,old;
     if(t.id==='brent'){cur=last.brent;old=prev.brent;t.spark=sparkSVG(brentSpark,ACC2,40,14)}
     else if(t.id==='wti'){cur=last.wti;old=prev.wti;t.spark=sparkSVG(wtiSpark,BLU,40,14)}
+    else if(t.id==='spread'){cur=last.brent-last.wti;old=prev.brent-prev.wti}
     else return;
     var chg=cur-old;
     t.v='$'+cur.toFixed(2);
     t.c=(chg>=0?'+':'')+chg.toFixed(2);
     t.u=chg>=0?1:0;
   });
+  tickerNote='week of '+fmtDate(last.date)+' \u00b7 EIA';
   renderTicker();
-  /* Flash stat cards */
-  document.querySelectorAll('.stat-val').forEach(function(el){el.classList.add('flash')});
 }
 
 /* STATS */
-var statsData=[['Global Supply','106.2M','bbl/d (IEA 2025)'],['Top Producer','USA','13.6M bbl/d'],['Top Exporter','Saudi','7.4M bbl/d'],['Top Importer','China','11.6M bbl/d'],['Brent','...','per barrel']];
-function renderStats(){document.getElementById('stats').innerHTML=statsData.map(function(s,i){return '<div class="stat-card"><div class="stat-label">'+s[0]+'</div><div class="stat-val'+(i===4&&s[1]!=='...'?' live':'')+'">'+s[1]+'</div><div class="stat-sub">'+s[2]+'</div></div>'}).join('')}
+var statsData=[['Global supply','106.2M','bbl/d (IEA 2025)'],['Top producer','USA','13.6M bbl/d'],['Top exporter','Saudi Arabia','7.4M bbl/d'],['Top importer','China','11.6M bbl/d']];
+function renderStats(){document.getElementById('stats').innerHTML=statsData.map(function(s){return '<div class="stat-card"><div class="stat-label">'+s[0]+'</div><div class="stat-val">'+s[1]+'</div><div class="stat-sub">'+s[2]+'</div></div>'}).join('')}
 renderStats();
 
 /* MAP */
@@ -694,7 +769,7 @@ var oilFields=[
 var mapW=960,mapH=480;
 var proj=d3.geoNaturalEarth1().scale(155).translate([mapW/2,mapH/2+20]);
 var pathGen=d3.geoPath(proj);
-var svg=d3.select('#map-container').append('svg').attr('viewBox','0 0 '+mapW+' '+mapH).attr('width','100%').style('background','#0f0f0e');
+var svg=d3.select('#map-container').append('svg').attr('viewBox','0 0 '+mapW+' '+mapH).attr('width','100%').style('background','#121211');
 var tt=document.getElementById('map-tt');
 var mc=document.getElementById('map-container');
 
@@ -868,9 +943,12 @@ function buildAnnotations(filtered){
   var minDate=filtered[0]?.date;
   var maxDate=filtered[filtered.length-1]?.date;
   var anns={};
+  var k=0;
   incidents.forEach(function(inc,i){
     if(inc.date>=minDate&&inc.date<=maxDate){
-      anns['line'+i]={type:'line',xMin:inc.date,xMax:inc.date,borderColor:inc.color,borderWidth:1,borderDash:[3,3],label:{display:window.innerWidth>=700,content:inc.label,position:'start',backgroundColor:'rgba(12,12,11,.85)',color:INK2,font:{family:'JetBrains Mono',size:9,weight:400},padding:{top:2,bottom:2,left:4,right:4}}};
+      /* stagger labels over three rows at the top so neighbouring events don't overlap */
+      anns['line'+i]={type:'line',xMin:inc.date,xMax:inc.date,borderColor:inc.color,borderWidth:1,borderDash:[3,3],label:{display:window.innerWidth>=700,content:inc.label,position:'end',yAdjust:(k%3)*18,backgroundColor:'rgba(11,11,10,.88)',color:INK2,font:{family:'JetBrains Mono',size:9,weight:400},padding:{top:2,bottom:2,left:4,right:4}}};
+      k++;
     }
   });
   return anns;
@@ -911,7 +989,7 @@ function renderHistoryChart(){
     options:{
       responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
       plugins:{
-        legend:{labels:{color:INK3,font:{family:'JetBrains Mono',size:10},boxWidth:10,padding:14,filter:function(item){return item.text.indexOf('MA')===-1||showMA}}},
+        legend:{labels:{color:INK3,font:{family:'JetBrains Mono',size:10},boxWidth:10,padding:14,sort:function(a,b){return a.datasetIndex-b.datasetIndex},filter:function(item){return item.text.indexOf('MA')===-1||showMA}}},
         tooltip:{backgroundColor:BG4,borderColor:'#363632',borderWidth:1,titleColor:INK,bodyColor:INK2,titleFont:{family:'JetBrains Mono',size:11},bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:function(c){return ' '+c.dataset.label+': $'+c.parsed.y.toFixed(2)}}},
         annotation:{annotations:buildAnnotations(filtered)}
       },
@@ -933,7 +1011,7 @@ function renderHistoryChart(){
       plugins:{legend:{display:false},tooltip:{backgroundColor:BG4,borderColor:'#363632',borderWidth:1,titleColor:INK,bodyColor:INK2,titleFont:{family:'JetBrains Mono',size:10},bodyFont:{family:'JetBrains Mono',size:10},callbacks:{label:function(c){return ' Spread: $'+c.parsed.y.toFixed(2)+'/bbl'}}}},
       scales:{
         x:{type:'time',time:{unit:historyRange==='1Y'?'month':historyRange==='5Y'?'quarter':'year'},grid:{color:'#1e1e1c'},ticks:{display:false},border:{color:RULE}},
-        y:{grid:{color:'#1e1e1c'},ticks:{color:INK3,font:{family:'JetBrains Mono',size:9},callback:function(v){return '$'+v}},border:{color:RULE}}
+        y:{grid:{color:'#1e1e1c'},ticks:{color:INK3,font:{family:'JetBrains Mono',size:9},callback:function(v){return (v<0?'-$':'$')+Math.abs(v)}},border:{color:RULE}}
       }
     }
   });
@@ -981,7 +1059,7 @@ function renderInventory(invPts){
     options:{
       responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
       plugins:{
-        legend:{labels:{color:INK3,font:{family:'JetBrains Mono',size:10},boxWidth:10,padding:14}},
+        legend:{display:false},
         tooltip:{backgroundColor:BG4,borderColor:'#363632',borderWidth:1,titleColor:INK,bodyColor:INK2,titleFont:{family:'JetBrains Mono',size:11},bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:function(c){return ' '+c.parsed.y.toFixed(1)+'M barrels'}}}
       },
       scales:{
@@ -996,19 +1074,18 @@ function renderAnalytics(){
   var brentOnly=historyData.filter(function(d){return d.brent!=null});
 
   /* 1. Monthly returns heatmap */
-  var monthlyByYM={};
-  brentOnly.forEach(function(d){
-    var ym=d.date.slice(0,7);
-    if(!monthlyByYM[ym])monthlyByYM[ym]={first:d.brent,last:d.brent};
-    monthlyByYM[ym].last=d.brent;
-  });
+  /* Monthly return = last weekly close of the month vs. last close of the previous month
+     (before: first vs. last week *within* the month, which dropped the move across month ends) */
+  var closeByYM={};
+  brentOnly.forEach(function(d){closeByYM[d.date.slice(0,7)]=d.brent});
+  var yms=Object.keys(closeByYM).sort();
   var years={},months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  Object.keys(monthlyByYM).forEach(function(ym){
-    var y=ym.slice(0,4),m=parseInt(ym.slice(5,7))-1;
-    var r=((monthlyByYM[ym].last-monthlyByYM[ym].first)/monthlyByYM[ym].first*100);
+  for(var q=1;q<yms.length;q++){
+    var ym=yms[q],y=ym.slice(0,4),m=parseInt(ym.slice(5,7))-1;
+    var r=(closeByYM[ym]-closeByYM[yms[q-1]])/closeByYM[yms[q-1]]*100;
     if(!years[y])years[y]=[];
     years[y][m]=r;
-  });
+  }
   var yrs=Object.keys(years).sort();
   function hmColor(v){
     if(v==null)return 'transparent';
@@ -1016,11 +1093,11 @@ function renderAnalytics(){
     return v>=0?'rgba(74,158,106,'+(.15+a*.6)+')':'rgba(196,70,58,'+(.15+a*.6)+')';
   }
   var hmHtml='<table class="heatmap"><thead><tr><th></th>'+months.map(function(m){return '<th>'+m+'</th>'}).join('')+'</tr></thead><tbody>';
-  yrs.forEach(function(y){
+  yrs.slice().reverse().forEach(function(y){
     hmHtml+='<tr><td>'+y+'</td>';
     for(var m=0;m<12;m++){
       var v=years[y]?years[y][m]:null;
-      hmHtml+='<td style="background:'+hmColor(v)+';color:'+(v!=null?'var(--ink)':'transparent')+'">'+(v!=null?v.toFixed(1):'')+'</td>';
+      hmHtml+='<td style="background:'+hmColor(v)+';color:'+(v!=null?'var(--ink)':'transparent')+'"'+(v!=null?' title="'+months[m]+' '+y+': '+(v>=0?'+':'')+v.toFixed(1)+'%"':'')+'>'+(v!=null?v.toFixed(1):'')+'</td>';
     }
     hmHtml+='</tr>';
   });
@@ -1103,67 +1180,118 @@ function renderAnalytics(){
   });
 }
 
+/* ---------- HERO KPIs ---------- */
+function kpiHTML(o){
+  var chg=o.chg==null?'':'<span class="kpi-chg '+(o.chg>=0?'up':'dn')+'">'+(o.chg>=0?'▲ +':'▼ ')+o.chgTxt+'</span>';
+  var h='<div class="kpi-top"><span class="kpi-label"><i style="background:'+o.color+'"></i>'+o.label+'</span>'+chg+'</div>';
+  h+='<div class="kpi-val">'+o.val+(o.unit?'<small>'+o.unit+'</small>':'')+'</div>';
+  if(o.spark)h+='<div class="kpi-spark">'+o.spark+'</div>';
+  if(o.lo!=null){
+    var pos=o.hi>o.lo?Math.max(0,Math.min(100,(o.cur-o.lo)/(o.hi-o.lo)*100)):50;
+    h+='<div class="range"><div class="range-bar"><div class="range-mark" style="left:'+pos.toFixed(1)+'%"></div></div><div class="range-legend"><span>52w low '+o.fmt(o.lo)+'</span><span>high '+o.fmt(o.hi)+'</span></div></div>';
+  }
+  h+='<div class="kpi-sub">'+o.sub+'</div>';
+  return h;
+}
+function sparkWide(vals,color){
+  if(!vals||vals.length<2)return '';
+  var w=300,h=42,mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),r=mx-mn||1;
+  var pts=vals.map(function(v,i){return (i/(vals.length-1)*w).toFixed(1)+','+(h-2-(v-mn)/r*(h-4)).toFixed(1)});
+  return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" width="100%" height="42" aria-hidden="true"><polygon points="0,'+h+' '+pts.join(' ')+' '+w+','+h+'" fill="'+color+'" opacity=".10"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+}
+function renderKPIs(prices,inv){
+  var rows=prices.filter(function(d){return d.brent!=null&&d.wti!=null});
+  if(rows.length<2)return;
+  var last=rows[rows.length-1],prev=rows[rows.length-2];
+  var yearAgo=new Date(last.date);yearAgo.setFullYear(yearAgo.getFullYear()-1);var ya=yearAgo.toISOString().slice(0,10);
+  var yr=rows.filter(function(d){return d.date>=ya});
+  var usd=function(v){return '$'+v.toFixed(2)};
+  function bench(key,label,color){
+    var vals=yr.map(function(d){return d[key]}),cur=last[key],old=prev[key],c=cur-old;
+    return kpiHTML({label:label,color:color,val:usd(cur),unit:'/bbl',chg:c,chgTxt:Math.abs(c).toFixed(2)+' ('+(c/old*100).toFixed(1)+'%)',spark:sparkWide(vals,color),lo:Math.min.apply(null,vals),hi:Math.max.apply(null,vals),cur:cur,fmt:function(v){return '$'+v.toFixed(0)},sub:'Week of '+fmtDate(last.date)});
+  }
+  document.getElementById('kpi-brent').innerHTML=bench('brent','Brent',ACC2);
+  document.getElementById('kpi-wti').innerHTML=bench('wti','WTI',BLU);
+  var sp=yr.map(function(d){return d.brent-d.wti}),sc=sp[sp.length-1],sd=sc-(prev.brent-prev.wti);
+  var avg=sp.reduce(function(a,b){return a+b},0)/sp.length;
+  document.getElementById('kpi-spread').innerHTML=kpiHTML({label:'Brent–WTI spread',color:GRN,val:usd(sc),unit:'/bbl',chg:sd,chgTxt:Math.abs(sd).toFixed(2),spark:sparkWide(sp,GRN),sub:'12-month average '+usd(avg)+' · Brent '+(sc>=0?'premium':'discount')});
+  if(inv&&inv.length>1){
+    var il=inv[inv.length-1],ip=inv[inv.length-2],ic=il.y-ip.y;
+    var iy=inv.filter(function(p){return p.x>=ya}).map(function(p){return p.y});
+    document.getElementById('kpi-stocks').innerHTML=kpiHTML({label:'US crude stocks',color:INK3,val:il.y.toFixed(1),unit:'M bbl',chg:ic,chgTxt:Math.abs(ic).toFixed(1)+'M',spark:sparkWide(iy,INK2),lo:Math.min.apply(null,iy),hi:Math.max.apply(null,iy),cur:il.y,fmt:function(v){return v.toFixed(0)+'M'},sub:'Commercial, excl. SPR · week of '+fmtDate(il.x)});
+    tickers.forEach(function(t){if(t.id!=='stocks')return;t.v=il.y.toFixed(1)+'M bbl';t.c=(ic>=0?'+':'')+ic.toFixed(1)+'M';t.u=ic>=0?1:0});
+    renderTicker();
+  }
+  document.getElementById('foot-asof').textContent='EIA data: week of '+fmtDate(last.date);
+}
+
 function processAndRender(priceData,invData){
   historyData=priceData;
   document.getElementById('history-loading').style.display='none';
   document.getElementById('history-chart-wrap').style.display='block';
   updateTickerFromData(historyData);
-  var latest=historyData[historyData.length-1];
-  if(latest&&latest.brent!=null){statsData[4][1]='$'+latest.brent.toFixed(2);statsData[4][2]='per barrel ('+latest.date+')';renderStats()}
+  renderKPIs(historyData,invData);
   renderHistoryChart();
   renderInventory(invData);
   renderAnalytics();
 }
 
-/* Try cache first, fetch in background to refresh */
-var cachedPrices=getCache('oil_prices'),cachedInv=getCache('oil_inv');
-if(cachedPrices&&cachedInv){
-  processAndRender(cachedPrices,cachedInv);
-  document.getElementById('history-info').textContent='Brent & WTI weekly spot \u00b7 cached';
+function showLoadError(err){
+  var msg='Live EIA data is unavailable right now'+(err&&err.message?' ('+err.message+')':'')+'.';
+  var html='<span class="err">'+msg+'</span><button class="btn" onclick="loadEIA(true)">Try again</button>';
+  ['history-loading','inv-loading'].forEach(function(id){var el=document.getElementById(id);el.style.display='flex';el.innerHTML=html});
+  ['kpi-brent','kpi-wti','kpi-spread','kpi-stocks'].forEach(function(id){var el=document.getElementById(id);if(el.querySelector('.skeleton'))el.querySelector('.skeleton').outerHTML='<div class="kpi-sub">No data</div>'});
+  setStatus('error','EIA data unavailable');
 }
 
-/* Always fetch fresh data (updates cache for next visit, or first load) */
-Promise.all([
-  fetchEIA(EIA_BASE,'RBRTE','weekly'),
-  fetchEIA(EIA_BASE,'RWTC','weekly'),
-  fetchEIA(EIA_BASE_PET+'stoc/wstk/data/','WCESTUS1','weekly')
-]).then(function(results){
-  var brentRows=results[0],wtiRows=results[1],invRows=results[2];
-  var byDate={};
-  brentRows.forEach(function(r){byDate[r.period]={date:r.period,brent:parseFloat(r.value)}});
-  wtiRows.forEach(function(r){
-    if(!byDate[r.period])byDate[r.period]={date:r.period};
-    byDate[r.period].wti=parseFloat(r.value);
-  });
-  var freshPrices=Object.values(byDate).sort(function(a,b){return a.date.localeCompare(b.date)});
-  var freshInv=invRows.map(function(r){return{x:r.period,y:parseFloat(r.value)/1000}}).filter(function(p){return!isNaN(p.y)});
-  setCache('oil_prices',freshPrices);
-  setCache('oil_inv',freshInv);
-  if(!cachedPrices){processAndRender(freshPrices,freshInv)}
-  else{
-    /* Fresh data arrived after cached render — update silently */
-    historyData=freshPrices;
-    document.getElementById('history-info').textContent='Brent & WTI weekly spot \u00b7 EIA';
-    renderInventory(freshInv);
-    renderAnalytics();
+/* Cache first for an instant paint, then always refresh from the network */
+var cachedPrices=getCache('oil_prices'),cachedInv=getCache('oil_inv'),renderedFromCache=false;
+function loadEIA(retry){
+  if(retry){['history-loading','inv-loading'].forEach(function(id){document.getElementById(id).innerHTML='<span>Loading&hellip;</span>'});setStatus('loading','Loading EIA data…')}
+  if(!retry&&cachedPrices&&cachedInv){
+    processAndRender(cachedPrices,cachedInv);renderedFromCache=true;
+    setStatus('cached','Cached · week of '+fmtDate(cachedPrices[cachedPrices.length-1].date));
+    document.getElementById('history-info').textContent='Brent & WTI weekly spot · cached';
   }
-}).catch(function(err){
-  document.getElementById('history-loading').innerHTML='<span style="color:var(--red)">Failed to load: '+err.message+'</span>';
-  document.getElementById('inv-loading').innerHTML='<span style="color:var(--red)">Failed to load</span>';
-});
-
-/* HENRY HUB LIVE TICKER */
-fetchEIA(EIA_BASE_PET+'pri/spt/data/','RNGWHHD').then(function(rows){
-  if(!rows.length)return;
-  var last=rows[rows.length-1],prev=rows.length>1?rows[rows.length-2]:null;
-  var cur=parseFloat(last.value);
-  tickers.forEach(function(t){
-    if(t.l!=='Henry Hub')return;
-    t.v='$'+cur.toFixed(2);
-    if(prev){var chg=cur-parseFloat(prev.value);t.c=(chg>=0?'+':'')+chg.toFixed(2);t.u=chg>=0?1:0}
+  return Promise.all([
+    fetchEIA(EIA_BASE,'RBRTE','weekly'),
+    fetchEIA(EIA_BASE,'RWTC','weekly'),
+    fetchEIA(EIA_BASE_PET+'stoc/wstk/data/','WCESTUS1','weekly')
+  ]).then(function(results){
+    var byDate={};
+    results[0].forEach(function(r){var v=parseFloat(r.value);if(!isNaN(v))byDate[r.period]={date:r.period,brent:v}});
+    results[1].forEach(function(r){var v=parseFloat(r.value);if(isNaN(v))return;if(!byDate[r.period])byDate[r.period]={date:r.period};byDate[r.period].wti=v});
+    var freshPrices=Object.values(byDate).sort(function(a,b){return a.date.localeCompare(b.date)});
+    var freshInv=results[2].map(function(r){return{x:r.period,y:parseFloat(r.value)/1000}}).filter(function(p){return!isNaN(p.y)});
+    if(freshPrices.length<10)throw new Error('empty response');
+    setCache('oil_prices',freshPrices);setCache('oil_inv',freshInv);
+    /* Always re-render everything — previously only inventory/analytics were refreshed after a cached paint */
+    processAndRender(freshPrices,freshInv);
+    document.getElementById('history-info').textContent='Brent & WTI weekly spot · EIA';
+    setStatus('live','Live · week of '+fmtDate(freshPrices[freshPrices.length-1].date));
+  }).catch(function(err){
+    if(renderedFromCache){setStatus('cached','Cached data · refresh failed');return}
+    showLoadError(err);
   });
-  renderTicker();
-}).catch(function(){});
+}
+loadEIA(false);
+
+/* HENRY HUB — natural-gas route, only the two most recent daily values */
+(function(){
+  var p=new URLSearchParams();
+  p.append('data[0]','value');p.append('frequency','daily');p.append('facets[series][]','RNGWHHD');
+  p.append('sort[0][column]','period');p.append('sort[0][direction]','desc');p.append('length','2');
+  fetch('/api/eia/v2/natural-gas/pri/fut/data/?'+p) /* was queried under petroleum/ \u2192 always empty */.then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
+    var rows=(j.response&&j.response.data)||[];if(!rows.length)return;
+    var cur=parseFloat(rows[0].value),prev=rows[1]?parseFloat(rows[1].value):null;
+    tickers.forEach(function(t){
+      if(t.id!=='hh')return;
+      t.v='$'+cur.toFixed(2)+'/MMBtu';
+      if(prev!=null){var chg=cur-prev;t.c=(chg>=0?'+':'')+chg.toFixed(2);t.u=chg>=0?1:0}
+    });
+    renderTicker();
+  }).catch(function(){tickers.forEach(function(t){if(t.id==='hh')t.v='n/a'});renderTicker()});
+})();
 
 /* ===================== FUN FACTS SECTIONS ===================== */
 
@@ -1386,7 +1514,7 @@ fetchEIA(EIA_BASE_PET+'pri/spt/data/','RNGWHHD').then(function(rows){
 /* 13. ODOMETER for consumption counter */
 (function(){
   var counterEl=document.getElementById('oil-counter');
-  var BPS=1169.0;
+  var BPS=104e6/86400; /* ~104M bbl/day (IEA 2025 demand) */
   var start=Date.now();
   function buildOdo(numStr){
     var html='';
@@ -1691,7 +1819,7 @@ fetchEIA(EIA_BASE_PET+'pri/spt/data/','RNGWHHD').then(function(rows){
       {val:(co2/4.6).toFixed(1),unit:'car years',desc:'Avg. passenger car (12,000 mi/yr)'},
       {val:Math.round(co2/0.022).toLocaleString('en-US'),unit:'trees needed',desc:'To absorb in one year'},
       {val:(co2*1000/110).toFixed(0),unit:'steak dinners',desc:'300g beef @ 110 kg CO\u2082/dinner'},
-      {val:(co2/0.005).toFixed(0),unit:'smartphone charges',desc:'Full charge cycles'},
+      {val:Math.round(co2/0.005).toLocaleString('en-US'),unit:'smartphone charges',desc:'Full charge cycles'},
       {val:(co2/2.3).toFixed(1),unit:'transatlantic flights',desc:'NY \u2192 London economy'}
     ];
     var html='';
